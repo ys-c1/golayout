@@ -4,6 +4,7 @@ package api
 import (
 	"fmt"
 
+	"golayout/internal/check"
 	"golayout/internal/conflict"
 	"golayout/internal/model"
 	"golayout/internal/solve"
@@ -79,3 +80,14 @@ func Conflicts(cs []Constraint, l *Layout, opt Options) ([]int, error) {
 
 // Residual 返回单条约束的残差，便于逐条核对。
 func Residual(c Constraint, l *Layout) float64 { return solve.Residual(c, l.Vals) }
+
+// Violation 是一条违反记录：违反对、残差、约束编号。
+type Violation = check.Violation
+
+// Check 检查布局，返回全部违反记录（未排序）。
+// 判定与残差符号等价（docs/checker.md），每条约束只求一次残差。
+func Check(cs []Constraint, l *Layout) []Violation { return check.Check(cs, l) }
+
+// SortByUrgency 按"最该先修的排最前"排序：残差与优先级的乘积降序。
+// normalized 为 true 时用归一权重（docs/checker.md 第 3 节）。
+func SortByUrgency(vs []Violation, normalized bool) { check.SortByUrgency(vs, normalized) }
