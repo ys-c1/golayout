@@ -1,0 +1,73 @@
+{
+  "params": {
+    "R_frames": 4.8,
+    "T": 0.5,
+    "base": 0.7,
+    "fps": 60,
+    "gap": 0,
+    "reps": 20,
+    "u": 0.3
+  },
+  "groups": [
+    {
+      "duration_sec": 0.3,
+      "anim_frames": 18,
+      "window_lower_frames": 16,
+      "window_upper_frames": 9,
+      "overlap_edge_frames": 19,
+      "feasible": false,
+      "chosen_window_frames": 16,
+      "overlap_count": 0,
+      "overlap_frames": 0,
+      "jank_front_loaded": 100,
+      "jank_even_sliced": 0,
+      "max_staleness_frames": 16,
+      "staleness_ratio_vs_anim": 0.8888888888888888
+    },
+    {
+      "duration_sec": 0.6,
+      "anim_frames": 36,
+      "window_lower_frames": 16,
+      "window_upper_frames": 18,
+      "overlap_edge_frames": 37,
+      "feasible": true,
+      "chosen_window_frames": 16,
+      "overlap_count": 0,
+      "overlap_frames": 0,
+      "jank_front_loaded": 100,
+      "jank_even_sliced": 0,
+      "max_staleness_frames": 16,
+      "staleness_ratio_vs_anim": 0.4444444444444444
+    },
+    {
+      "duration_sec": 0.9,
+      "anim_frames": 54,
+      "window_lower_frames": 16,
+      "window_upper_frames": 27,
+      "overlap_edge_frames": 55,
+      "feasible": true,
+      "chosen_window_frames": 16,
+      "overlap_count": 0,
+      "overlap_frames": 0,
+      "jank_front_loaded": 100,
+      "jank_even_sliced": 0,
+      "max_staleness_frames": 16,
+      "staleness_ratio_vs_anim": 0.2962962962962963
+    },
+    {
+      "duration_sec": 1.2,
+      "anim_frames": 72,
+      "window_lower_frames": 16,
+      "window_upper_frames": 36,
+      "overlap_edge_frames": 73,
+      "feasible": true,
+      "chosen_window_frames": 16,
+      "overlap_count": 0,
+      "overlap_frames": 0,
+      "jank_front_loaded": 100,
+      "jank_even_sliced": 0,
+      "max_staleness_frames": 16,
+      "staleness_ratio_vs_anim": 0.2222222222222222
+    }
+  ]
+}
