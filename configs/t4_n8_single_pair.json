@@ -1,0 +1,18 @@
+{
+  "table": "T4",
+  "desc": "8 元素：基线单一相交对 (A,E)，最少放弃集 1 条 {A}（并列极小集 {C}），逐条删与最小集条数一致",
+  "wallWidth": 600,
+  "iters": 512,
+  "boxes": [
+    {"name": "A", "w": 60, "pinX": 240},
+    {"name": "B", "w": 60, "pinX": 327},
+    {"name": "C", "w": 60, "pinX": 342},
+    {"name": "D", "w": 60, "pinX": 88},
+    {"name": "E", "w": 60, "pinX": 147},
+    {"name": "F", "w": 60, "pinX": 493},
+    {"name": "G", "w": 60, "pinX": 377},
+    {"name": "H", "w": 60, "pinX": 311}
+  ],
+  "gap": 10,
+  "candidatePins": ["A", "B", "C", "D", "E", "F", "G", "H"]
+}

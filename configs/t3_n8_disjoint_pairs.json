@@ -1,0 +1,18 @@
+{
+  "table": "T3",
+  "desc": "8 元素：基线两个不共享元素的相交对 (A,F) 与 (C,E)，最少放弃集 2 条，逐条删恰好拿到最小",
+  "wallWidth": 600,
+  "iters": 512,
+  "boxes": [
+    {"name": "A", "w": 60, "pinX": 381},
+    {"name": "B", "w": 60, "pinX": 285},
+    {"name": "C", "w": 60, "pinX": 97},
+    {"name": "D", "w": 60, "pinX": 439},
+    {"name": "E", "w": 60, "pinX": 18},
+    {"name": "F", "w": 60, "pinX": 348},
+    {"name": "G", "w": 60, "pinX": 329},
+    {"name": "H", "w": 60, "pinX": 485}
+  ],
+  "gap": 10,
+  "candidatePins": ["A", "B", "C", "D", "E", "F", "G", "H"]
+}

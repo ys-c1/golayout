@@ -1,0 +1,15 @@
+{
+  "table": "T2",
+  "desc": "5 元素：两个交叠冲突组 (B,C) 与 (B,D)，逐条删先删 A 再删 B，多删 A；最小集为 {B} 或 {D}",
+  "wallWidth": 600,
+  "iters": 512,
+  "boxes": [
+    {"name": "A", "w": 60, "pinX": 86},
+    {"name": "B", "w": 60, "pinX": 295},
+    {"name": "C", "w": 60, "pinX": 335},
+    {"name": "D", "w": 60, "pinX": 272},
+    {"name": "E", "w": 60, "pinX": 495}
+  ],
+  "gap": 10,
+  "candidatePins": ["A", "B", "C", "D", "E"]
+}

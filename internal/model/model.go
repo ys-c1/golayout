@@ -19,8 +19,8 @@ const (
 
 // Term 是约束中的一项，变量用编号表示。
 type Term struct {
-	Var   int
-	Coef  float64
+	Var  int
+	Coef float64
 }
 
 // Constraint 是一条线性约束 sum(coef*var) + Constant (Kind) 0。
