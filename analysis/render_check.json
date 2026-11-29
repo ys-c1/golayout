@@ -1,0 +1,146 @@
+[
+  {
+    "scene": "s10_n1_ride_W32.png",
+    "analytic": {
+      "B": 10.95,
+      "H": 14.0,
+      "a": 10.95,
+      "h": 14.0,
+      "rw": 0.3423,
+      "ra": 0.1497,
+      "overlap_px": 153.34
+    },
+    "measured": {
+      "rect_overlap_px": 155.38,
+      "rect_ra": 0.1517,
+      "capsule_overlap_px": 129.88,
+      "capsule_ra": 0.1268
+    }
+  },
+  {
+    "scene": "s10_n2_ride_W32.png",
+    "analytic": {
+      "B": 17.91,
+      "H": 14.0,
+      "a": 17.91,
+      "h": 14.0,
+      "rw": 0.5596,
+      "ra": 0.2448,
+      "overlap_px": 250.68
+    },
+    "measured": {
+      "rect_overlap_px": 254.25,
+      "rect_ra": 0.2483,
+      "capsule_overlap_px": 210.83,
+      "capsule_ra": 0.2059
+    }
+  },
+  {
+    "scene": "s10_n3_ride_W32.png",
+    "analytic": {
+      "B": 24.86,
+      "H": 14.0,
+      "a": 24.86,
+      "h": 14.0,
+      "rw": 0.7768,
+      "ra": 0.3399,
+      "overlap_px": 348.03
+    },
+    "measured": {
+      "rect_overlap_px": 351.36,
+      "rect_ra": 0.3431,
+      "capsule_overlap_px": 309.7,
+      "capsule_ra": 0.3024
+    }
+  },
+  {
+    "scene": "s14_n1_ride_W32.png",
+    "analytic": {
+      "B": 15.33,
+      "H": 19.6,
+      "a": 15.33,
+      "h": 19.6,
+      "rw": 0.4792,
+      "ra": 0.2935,
+      "overlap_px": 300.55
+    },
+    "measured": {
+      "rect_overlap_px": 301.73,
+      "rect_ra": 0.2947,
+      "capsule_overlap_px": 253.34,
+      "capsule_ra": 0.2474
+    }
+  },
+  {
+    "scene": "s14_n2_ride_W32.png",
+    "analytic": {
+      "B": 25.07,
+      "H": 19.6,
+      "a": 25.07,
+      "h": 19.6,
+      "rw": 0.7834,
+      "ra": 0.4798,
+      "overlap_px": 491.33
+    },
+    "measured": {
+      "rect_overlap_px": 493.08,
+      "rect_ra": 0.4815,
+      "capsule_overlap_px": 414.22,
+      "capsule_ra": 0.4045
+    }
+  },
+  {
+    "scene": "s14_n3_ride_W32.png",
+    "analytic": {
+      "B": 34.8,
+      "H": 19.6,
+      "a": 32,
+      "h": 19.6,
+      "rw": 1.0,
+      "ra": 0.6125,
+      "overlap_px": 627.2
+    },
+    "measured": {
+      "rect_overlap_px": 628.0,
+      "rect_ra": 0.6133,
+      "capsule_overlap_px": 578.56,
+      "capsule_ra": 0.565
+    }
+  },
+  {
+    "scene": "s10_n1_slot_W26.png",
+    "analytic": {
+      "B": 10.95,
+      "H": 14.0,
+      "a": 5.26,
+      "h": 14.0,
+      "rw": 0.2,
+      "ra": 0.1064,
+      "overlap_px": 73.68
+    },
+    "measured": {
+      "rect_overlap_px": 74.16,
+      "rect_ra": 0.1076,
+      "capsule_overlap_px": 60.81,
+      "capsule_ra": 0.0883
+    }
+  },
+  {
+    "scene": "s10_n1_slot_W24.png",
+    "analytic": {
+      "B": 10.95,
+      "H": 14.0,
+      "a": 2.95,
+      "h": 14.0,
+      "rw": 0.123,
+      "ra": 0.0718,
+      "overlap_px": 41.34
+    },
+    "measured": {
+      "rect_overlap_px": 42.38,
+      "rect_ra": 0.0736,
+      "capsule_overlap_px": 30.06,
+      "capsule_ra": 0.0522
+    }
+  }
+]

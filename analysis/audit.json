@@ -1,0 +1,48 @@
+[
+  {
+    "scheme": "s10-A",
+    "claim_n": 2,
+    "feasible": false,
+    "W_interval": [
+      24.0,
+      17.62
+    ],
+    "ride_overlap_area_px": 250.68,
+    "ride_ra": 0.2448,
+    "n_hash_cost": 1.438,
+    "n_hash_cap": 1.266,
+    "B_star_cost_px": 14.0,
+    "ride_nmax_area": 1
+  },
+  {
+    "scheme": "s10-B",
+    "claim_n": 3,
+    "feasible": true,
+    "relocated_slot_px": 56.86,
+    "overlap_after_relocate_px": 0.0,
+    "ride_nmax_area": 1
+  },
+  {
+    "scheme": "s14-A",
+    "claim_n": 2,
+    "feasible": false,
+    "W_interval": [
+      24.0,
+      8.66
+    ],
+    "ride_overlap_area_px": 491.33,
+    "ride_ra": 0.4798,
+    "n_hash_cost": 0.863,
+    "n_hash_cap": 0.74,
+    "B_star_cost_px": 14.0,
+    "ride_nmax_area": 0
+  },
+  {
+    "scheme": "s14-B",
+    "claim_n": 3,
+    "feasible": true,
+    "relocated_slot_px": 66.8,
+    "overlap_after_relocate_px": 0.0,
+    "ride_nmax_area": 0
+  }
+]
