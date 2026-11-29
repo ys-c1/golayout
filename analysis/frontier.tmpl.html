@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>飘字布局 Pareto 前沿 · Δ/K 配表</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-1: #fcfcfb; --surface-2: #f3f2ef;
+  --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #8a8881;
+  --grid: #e4e2dc; --axis: #b9b6ad;
+  --series-1: #2a78d6;   /* 前沿 */
+  --series-2: #eb6834;   /* 拐点 */
+  --series-3: #1baf7a;   /* 可行点 */
+  --series-4: #e34948;   /* 配表/越界 */
+  --inside: #b9b6ad;     /* 内侧点 */
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--surface-1); color: var(--text-primary);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-1: #1a1a19; --surface-2: #242423;
+    --text-primary: #f0efec; --text-secondary: #c3c2b7; --muted: #8e8d86;
+    --grid: #31312f; --axis: #4a4a47;
+    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #e66767;
+    --inside: #6f6e68;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-1: #1a1a19; --surface-2: #242423;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --muted: #8e8d86;
+  --grid: #31312f; --axis: #4a4a47;
+  --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #e66767;
+  --inside: #6f6e68;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 24px 40px; }
+h1 { font-size: 20px; font-weight: 650; margin: 0 0 4px; }
+.sub { color: var(--text-secondary); font-size: 13px; margin-bottom: 22px; line-height: 1.55; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: var(--text-secondary); margin-bottom: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.sw { width: 11px; height: 11px; border-radius: 50%; }
+.sw.line { height: 3px; width: 18px; border-radius: 2px; }
+.panel { background: var(--surface-1); border: 1px solid var(--grid); border-radius: 10px; padding: 18px 14px 8px; margin-bottom: 22px; }
+.panel h2 { font-size: 14px; font-weight: 600; margin: 0 0 2px; }
+.panel .cap { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+svg { width: 100%; height: auto; display: block; }
+.axis-line { stroke: var(--axis); stroke-width: 1; }
+.grid-line { stroke: var(--grid); stroke-width: 1; }
+.tick { fill: var(--muted); font-size: 11px; }
+.axis-title { fill: var(--text-secondary); font-size: 12px; font-weight: 600; }
+.curve { fill: none; stroke: var(--series-1); stroke-width: 2; }
+.pt { cursor: pointer; }
+.pt circle { stroke: var(--surface-1); stroke-width: 1.5; }
+.dlabel { font-size: 11px; fill: var(--text-secondary); }
+.thresh { stroke: var(--series-4); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.thresh-label { fill: var(--series-4); font-size: 11px; font-weight: 600; }
+#tip { position: fixed; pointer-events: none; background: var(--surface-2); border: 1px solid var(--axis);
+       border-radius: 8px; padding: 8px 11px; font-size: 12px; line-height: 1.5; color: var(--text-primary);
+       box-shadow: 0 6px 20px rgba(0,0,0,.18); opacity: 0; transition: opacity .12s; z-index: 10; max-width: 240px; }
+#tip b { font-weight: 650; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--grid); }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+.bad { color: var(--series-4); font-weight: 650; }
+.good { color: var(--series-3); font-weight: 650; }
+.formula { background: var(--surface-2); border-radius: 8px; padding: 12px 16px; font-size: 12.5px;
+           line-height: 1.9; color: var(--text-secondary); overflow-x: auto; }
+.formula code { color: var(--text-primary); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <h1>伤害飘字布局：重算间隔 Δ × 迭代次数 K 的 Pareto 前沿</h1>
+  <p class="sub">
+    数据来自仓库内真实投影迭代求解器（10 个飘字 + 血条，240 帧实测）。横轴为每帧摊销布局耗时，纵轴为峰值像素抖动；越靠左下越优。
+    拟合定律：耗时 <code>t(K)=0.234K µs</code> 线性，残差 <code>r(K)=13.37·0.7553<sup>K</sup> px</code> 几何衰减，陈旧跳跃 <code>j(Δ)=1.5Δ px</code>，总抖动取两者之大。帧预算 16ms，抖动门限 2px。
+  </p>
+
+  <div class="legend">
+    <span><i class="sw line" style="background:var(--series-1)"></i>连续 Pareto 前沿</span>
+    <span><i class="sw" style="background:var(--series-3)"></i>可行离散点（J≤2px）</span>
+    <span><i class="sw" style="background:var(--series-1)"></i>前沿离散点</span>
+    <span><i class="sw" style="background:var(--inside)"></i>前沿内侧点</span>
+    <span><i class="sw" style="background:var(--series-2)"></i>拐点</span>
+    <span><i class="sw" style="background:var(--series-4)"></i>四套配表（均在内侧）</span>
+  </div>
+
+  <div class="panel">
+    <h2>图 1 · 抖动–耗时前沿（双对数）</h2>
+    <p class="cap">红点为四套配表，全部落在前沿右上方（被支配）；红虚线为 2px 抖动门限。悬停查看 (Δ,K) 明细。</p>
+    <svg id="chart1" viewBox="0 0 1000 460" role="img" aria-label="抖动与耗时的 Pareto 前沿散点图"></svg>
+  </div>
+
+  <div class="panel">
+    <h2>图 2 · 两条机理曲线：残差随 K 几何衰减、跳跃随 Δ 线性增长</h2>
+    <p class="cap">两者取大即总抖动；交点决定每档 Δ 下 K 的有效上限——超过交点再迭代只烧耗时、不降抖动。</p>
+    <svg id="chart2" viewBox="0 0 1000 380" role="img" aria-label="残差与陈旧跳跃机理曲线"></svg>
+  </div>
+
+  <div class="panel">
+    <h2>表 · 四套配表对照前沿（门限 2px / 帧 16ms）</h2>
+    <table id="ttable"><thead><tr>
+      <th>配表</th><th>Δ(帧)</th><th>K(轮)</th><th>抖动 J(px)</th><th>耗时(µs/帧)</th><th>过 2px 门限</th><th>支配点（压过它的前沿点）</th>
+    </tr></thead><tbody></tbody></table>
+  </div>
+
+  <div class="formula">
+    <b>三量关系（无法同时最优的证明骨架）</b><br>
+    记重算频率 <code>f=1/Δ</code>、单帧耗时 <code>T=c₁K/Δ</code>、抖动 <code>J=max(sΔ, Cq<sup>K</sup>)</code>，<code>q&lt;1</code>。<br>
+    ① 固定 K：Δ↓ ⇒ f↑ 则 T 反比例↑、陈旧抖动 sΔ↓ —— <b>频率与耗时直接冲突</b>；<br>
+    ② 固定 Δ：K↑ ⇒ 残差 Cq<sup>K</sup> 指数↓ 但 T 线性↑ —— <b>抖动与耗时直接冲突</b>；<br>
+    ③ 由 T·J ≥ (c₁K/Δ)·sΔ = c₁sK，而 K 受 ≤−ln(J/C)/|lnq| 约束，乘积有正下界，<b>不存在 T、J、1/Δ 同时取最小的点</b>。
+  </div>
+</div>
+</div>
+<div id="tip"></div>
+<script>
+const DATA = __PLOT_DATA__;
+const tip = document.getElementById('tip');
+function showTip(html, e){ tip.innerHTML=html; tip.style.opacity=1; moveTip(e); }
+function moveTip(e){ tip.style.left=Math.min(e.clientX+14, innerWidth-260)+'px'; tip.style.top=(e.clientY+14)+'px'; }
+function hideTip(){ tip.style.opacity=0; }
+
+/* ---------- 图1：双对数散点 + 连续前沿 ---------- */
+(function(){
+  const W=1000,H=460,m={l:72,r:28,t:18,b:58}, iw=W-m.l-m.r, ih=H-m.t-m.b;
+  const allT=DATA.points.map(p=>p.T).concat(DATA.curve.map(p=>p.T));
+  const allJ=DATA.points.map(p=>p.J).concat([1]);
+  const lx=v=>Math.log10(v), ly=v=>Math.log10(v);
+  const xmin=Math.min(...allT)*0.8, xmax=Math.max(...allT)*1.25;
+  const ymin=0.9, ymax=Math.max(...allJ)*1.15;
+  const X=v=>m.l+(lx(v)-lx(xmin))/(lx(xmax)-lx(xmin))*iw;
+  const Y=v=>m.t+ih-(ly(v)-ly(ymin))/(ly(ymax)-ly(ymin))*ih;
+  const svg=document.getElementById('chart1');
+  const NS='http://www.w3.org/2000/svg';
+  const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+  const clip=el('clipPath',{id:'clip1'});
+  clip.appendChild(el('rect',{x:m.l,y:m.t,width:iw,height:ih}));
+  const defs=el('defs',{});defs.appendChild(clip);svg.appendChild(defs);
+  // 网格 + 刻度（log）
+  const ticks10=(lo,hi)=>{const out=[];for(let p=Math.floor(lo);p<=Math.ceil(hi);p++){for(let m=1;m<10;m++){const v=m*Math.pow(10,p);if(v>=lo&&v<=hi)out.push(v);}}return out;};
+  for(const v of ticks10(xmin,xmax)){
+    svg.appendChild(el('line',{class:'grid-line',x1:X(v),x2:X(v),y1:m.t,y2:m.t+ih}));
+    const t=el('text',{class:'tick',x:X(v),y:m.t+ih+16,'text-anchor':'middle'});t.textContent=v>=1?v:v.toFixed(2);svg.appendChild(t);
+  }
+  for(const v of ticks10(ymin,ymax)){
+    svg.appendChild(el('line',{class:'grid-line',x1:m.l,x2:m.l+iw,y1:Y(v),y2:Y(v)}));
+    const t=el('text',{class:'tick',x:m.l-8,y:Y(v)+4,'text-anchor':'end'});t.textContent=v;svg.appendChild(t);
+  }
+  svg.appendChild(el('line',{class:'axis-line',x1:m.l,x2:m.l+iw,y1:m.t+ih,y2:m.t+ih}));
+  svg.appendChild(el('line',{class:'axis-line',x1:m.l,x2:m.l,y1:m.t,y2:m.t+ih}));
+  const xt=el('text',{class:'axis-title',x:m.l+iw/2,y:H-12,'text-anchor':'middle'});xt.textContent='每帧摊销布局耗时 T (µs/帧，对数)';svg.appendChild(xt);
+  const yt=el('text',{class:'axis-title',transform:`translate(20,${m.t+ih/2}) rotate(-90)`,'text-anchor':'middle'});yt.textContent='峰值抖动 J (px，对数)';svg.appendChild(yt);
+  // 2px 门限
+  svg.appendChild(el('line',{class:'thresh',x1:m.l,x2:m.l+iw,y1:Y(2),y2:Y(2)}));
+  const tl=el('text',{class:'thresh-label',x:m.l+iw-6,y:Y(2)-6,'text-anchor':'end'});tl.textContent='抖动门限 J=2px';svg.appendChild(tl);
+  // 连续前沿曲线（裁剪到绘图区，防止 J→0 的长尾投影出界）
+  const path=DATA.curve.map((p,i)=>(i?'L':'M')+X(p.T)+' '+Y(p.J)).join(' ');
+  svg.appendChild(el('path',{class:'curve',d:path,'clip-path':'url(#clip1)'}));
+  // 离散点
+  const tableMap=Object.fromEntries(DATA.tables.map(t=>[t.d+'-'+t.k,t]));
+  for(const p of DATA.points){
+    const isTable=!!tableMap[p.d+'-'+p.k];
+    const fill=isTable?'var(--series-4)':(p.J<=2?'var(--series-3)':(p.pareto?'var(--series-1)':'var(--inside)'));
+    const r=isTable?6.5:(p.pareto?5:3.6);
+    const c=el('circle',{class:'pt',cx:X(p.T),cy:Y(p.J),r,fill});
+    c.addEventListener('mousemove',e=>{moveTip(e);});
+    c.addEventListener('mouseover',e=>showTip(
+      `<b>Δ=${p.d} 帧, K=${p.k} 轮</b><br>抖动 J=${p.J} px<br>耗时 T=${p.T} µs/帧<br>${p.pareto?'<span style="color:var(--series-1)">在 Pareto 前沿</span>':'前沿内侧（被支配）'}${p.J<=2?'<br><span style="color:var(--series-3)">满足 2px 门限</span>':''}`,e));
+    c.addEventListener('mouseout',hideTip);
+    svg.appendChild(c);
+  }
+  // 拐点
+  const kn=DATA.knee;
+  svg.appendChild(el('circle',{cx:X(kn.T),cy:Y(kn.J),r:7,fill:'var(--series-2)',stroke:'var(--surface-1)','stroke-width':2}));
+  const kl=el('text',{class:'dlabel',x:X(kn.T)+10,y:Y(kn.J)-8,fill:'var(--series-2)','font-weight':700});
+  kl.textContent=`拐点 K*≈1.4, Δ*≈6 (J≈${kn.J}px)`;svg.appendChild(kl);
+  // 配表标签
+  for(const t of DATA.tables){
+    const p=DATA.points.find(x=>x.d===t.d&&x.k===t.k);
+    const lb=el('text',{class:'dlabel',x:X(p.T)+9,y:Y(p.J)+4,fill:'var(--series-4)','font-weight':700});
+    lb.textContent=t.name.split(' ')[0];svg.appendChild(lb);
+  }
+})();
+
+/* ---------- 图2：机理曲线 ---------- */
+(function(){
+  const W=1000,H=380,m={l:72,r:28,t:18,b:58}, iw=W-m.l-m.r, ih=H-m.t-m.b;
+  const {c1,q,C,s}=DATA.fit;
+  const svg=document.getElementById('chart2');
+  const NS='http://www.w3.org/2000/svg';
+  const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+  // 左半：K 轴（残差），右半：Δ 轴（跳跃）。统一用 0..16 的线性 x，分两段着色区
+  const xmax=16, ymax=26;
+  const X=v=>m.l+v/xmax*iw, Y=v=>m.t+ih-v/ymax*ih;
+  for(let v=0;v<=ymax;v+=5){
+    svg.appendChild(el('line',{class:'grid-line',x1:m.l,x2:m.l+iw,y1:Y(v),y2:Y(v)}));
+    const t=el('text',{class:'tick',x:m.l-8,y:Y(v)+4,'text-anchor':'end'});t.textContent=v;svg.appendChild(t);
+  }
+  for(let v=0;v<=xmax;v+=2){
+    const t=el('text',{class:'tick',x:X(v),y:m.t+ih+16,'text-anchor':'middle'});t.textContent=v;svg.appendChild(t);
+  }
+  svg.appendChild(el('line',{class:'axis-line',x1:m.l,x2:m.l+iw,y1:m.t+ih,y2:m.t+ih}));
+  svg.appendChild(el('line',{class:'axis-line',x1:m.l,x2:m.l,y1:m.t,y2:m.t+ih}));
+  const xt=el('text',{class:'axis-title',x:m.l+iw/2,y:H-12,'text-anchor':'middle'});
+  xt.textContent='参数值（左：迭代次数 K 轮 ｜ 右：重算间隔 Δ 帧，同尺度 0–16）';svg.appendChild(xt);
+  const yt=el('text',{class:'axis-title',transform:`translate(20,${m.t+ih/2}) rotate(-90)`,'text-anchor':'middle'});yt.textContent='px';svg.appendChild(yt);
+  // 残差 r(K)=C q^K（蓝）
+  let d1='';for(let k=0;k<=16;k+=0.1){const v=C*Math.pow(q,k);d1+=(d1?'L':'M')+X(k)+' '+Y(v)+' ';}
+  const p1=el('path',{d:d1,fill:'none',stroke:'var(--series-1)','stroke-width':2.5});svg.appendChild(p1);
+  const l1=el('text',{class:'dlabel',x:X(8.2),y:Y(C*Math.pow(q,8.2))-8,fill:'var(--series-1)','font-weight':700});
+  l1.textContent='求解残差 r(K)=13.37·0.7553^K（几何衰减）';svg.appendChild(l1);
+  // 跳跃 j(Δ)=sΔ（绿）
+  let d2=`M${X(0)} ${Y(0)} L${X(16)} ${Y(s*16)}`;
+  svg.appendChild(el('path',{d:d2,stroke:'var(--series-3)','stroke-width':2.5}));
+  const l2=el('text',{class:'dlabel',x:X(11),y:Y(s*11)+18,fill:'var(--series-3)','font-weight':700});
+  l2.textContent='陈旧跳跃 j(Δ)=1.5Δ（线性）';svg.appendChild(l2);
+  // 2px 门限
+  svg.appendChild(el('line',{class:'thresh',x1:m.l,x2:m.l+iw,y1:Y(2),y2:Y(2)}));
+  const tl=el('text',{class:'thresh-label',x:m.l+iw-6,y:Y(2)-6,'text-anchor':'end'});tl.textContent='门限 2px';svg.appendChild(tl);
+  // 残差过 2px 的 K 门槛
+  const Kcrit=Math.log(2/C)/Math.log(q);
+  svg.appendChild(el('line',{class:'grid-line',x1:X(Kcrit),x2:X(Kcrit),y1:m.t,y2:m.t+ih,stroke:'var(--series-1)','stroke-dasharray':'3 3'}));
+  const kc=el('text',{class:'dlabel',x:X(Kcrit),y:m.t+14,'text-anchor':'middle',fill:'var(--series-1)'});
+  kc.textContent=`K≥${Kcrit.toFixed(1)} 残差才≤2px`;svg.appendChild(kc);
+})();
+
+/* ---------- 表格 ---------- */
+(function(){
+  const fit=DATA.fit;
+  const J=(d,k)=>Math.max(fit.s*d, fit.C*Math.pow(fit.q,k));
+  const T=(d,k)=>fit.c1*k/d;
+  const doms={ '8-8':[1,1], '4-16':[1,4], '2-32':[1,8], '1-64':[1,8] };
+  const tb=document.querySelector('#ttable tbody');
+  for(const t of DATA.tables){
+    const j=J(t.d,t.k), tt=T(t.d,t.k), [dd,dk]=doms[t.d+'-'+t.k];
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${t.name}</td><td>${t.d}</td><td>${t.k}</td>
+      <td class="${j<=2?'good':'bad'}">${j.toFixed(2)}</td><td>${tt.toFixed(3)}</td>
+      <td class="${j<=2?'good':'bad'}">${j<=2?'是':'否'}</td>
+      <td>Δ=${dd}, K=${dk}（J=${J(dd,dk).toFixed(2)}px, T=${T(dd,dk).toFixed(2)}µs）</td>`;
+    tb.appendChild(tr);
+  }
+})();
+</script>
+</body>
+</html>
