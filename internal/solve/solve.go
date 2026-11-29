@@ -29,6 +29,31 @@ func Residual(c model.Constraint, vals []float64) float64 {
 	}
 }
 
+// activeSet 控制不等式是否按活动集处理：true 时已满足的不等式跳过投影。
+// 默认为 false，保持“每条约束每轮都投影”的原始行为；增量布局分析
+// 从可行初值出发时置 true，避免已松弛的约束把变量推离正确位置。
+var activeSet = false
+
+// SetActiveSet 切换活动集模式。
+func SetActiveSet(on bool) { activeSet = on }
+
+// external 是外部输入变量集合（如安全区边界 L、R）：投影只在内部变量
+// 上进行，外部变量永不被更新。否则含外部变量的不等式投影会把外部
+// 变量一起挪动，随后的固定约束再把它拉回，形成与扫描顺序相关的
+// 极限环，解停在偏离正确位置的不动点上。
+var external = map[int]bool{}
+
+// SetExternal 声明外部输入变量（调用即替换之前的声明）。
+func SetExternal(vars ...int) {
+	external = map[int]bool{}
+	for _, v := range vars {
+		external[v] = true
+	}
+}
+
+// ResetExternal 清空外部变量声明。
+func ResetExternal() { external = map[int]bool{} }
+
 // Step 做一轮投影，返回本轮最大残差变化量。
 func Step(cs []model.Constraint, l *model.Layout, priority int) float64 {
 	maxDelta := 0.0
@@ -37,19 +62,30 @@ func Step(cs []model.Constraint, l *model.Layout, priority int) float64 {
 			continue
 		}
 		r := Residual(c, l.Vals)
+		if activeSet && c.Kind != model.Eq && r == 0 {
+			continue // 不等式已满足，不在活动集内
+		}
 		if math.Abs(r) < 1e-12 {
 			continue
 		}
+		// 投影范数只计内部变量；外部变量视为已知常数。
 		norm := 0.0
 		for _, t := range c.Terms {
-			norm += t.Coef * t.Coef
+			if !external[t.Var] {
+				norm += t.Coef * t.Coef
+			}
 		}
 		if norm < 1e-12 {
 			continue
 		}
-		lambda := -r / norm
+		// Kaczmarz 投影：约束 a·x+c=0 的解是 x ← x − (a·x+c)/‖a‖² · a，
+		// 即 λ=r/norm，内部变量 vals ← vals − λ·coef。
+		lambda := r / norm
 		for _, t := range c.Terms {
-			l.Vals[t.Var] += lambda * t.Coef
+			if external[t.Var] {
+				continue
+			}
+			l.Vals[t.Var] -= lambda * t.Coef
 		}
 		if math.Abs(lambda)*math.Sqrt(norm) > maxDelta {
 			maxDelta = math.Abs(lambda) * math.Sqrt(norm)
