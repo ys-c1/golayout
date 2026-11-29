@@ -4,8 +4,9 @@ package model
 import "errors"
 
 var (
-	ErrBadOption = errors.New("参数非法")
-	ErrConflict  = errors.New("约束冲突")
+	ErrBadOption  = errors.New("参数非法")
+	ErrConflict   = errors.New("约束冲突")
+	ErrNoProgress = errors.New("超出轮数上界仍无进展")
 )
 
 // Kind 是约束类型。
@@ -19,8 +20,8 @@ const (
 
 // Term 是约束中的一项，变量用编号表示。
 type Term struct {
-	Var   int
-	Coef  float64
+	Var  int
+	Coef float64
 }
 
 // Constraint 是一条线性约束 sum(coef*var) + Constant (Kind) 0。
