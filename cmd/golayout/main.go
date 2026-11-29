@@ -8,10 +8,25 @@ import (
 )
 
 func main() {
-	if len(os.Args) < 2 || os.Args[1] != "solve" {
-		fmt.Fprintln(os.Stderr, "usage: golayout solve")
+	if len(os.Args) < 2 {
+		fmt.Fprintln(os.Stderr, "usage: golayout solve | refactor")
 		os.Exit(2)
 	}
+	switch os.Args[1] {
+	case "solve":
+		runSolve()
+	case "refactor":
+		if err := runRefactor(); err != nil {
+			fmt.Fprintln(os.Stderr, "refactor failed:", err)
+			os.Exit(1)
+		}
+	default:
+		fmt.Fprintln(os.Stderr, "usage: golayout solve | refactor")
+		os.Exit(2)
+	}
+}
+
+func runSolve() {
 	l := api.NewLayout(2)
 	// 变量 0..3 是 A 的 x,y,w,h，4..7 是 B 的。
 	cs := []api.Constraint{
