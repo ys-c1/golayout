@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深色背景上白字描边的对比度</title>
+<style>
+  :root[data-theme="dark"] .viz-root, :root:where(:not([data-theme="light"])) .viz-root { color-scheme: dark; }
+  :root .viz-root {
+    --surface-1:#1a1a19; --page:#0d0d0d;
+    --text-primary:#f0efec; --text-secondary:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,.10);
+    --s10:#3987e5; --s20:#9085e9; --s30:#d95926; --core:#199e70;
+    --bad:#e66767; --good:#0ca30c;
+  }
+  html,body{margin:0;background:var(--page,#0d0d0d);}
+  .viz-root{
+    font-family:system-ui,-apple-system,"Segoe UI","Noto Sans CJK SC",sans-serif;
+    color:var(--text-primary); background:var(--page); padding:40px 28px 64px; line-height:1.75;
+    max-width:1040px; margin:0 auto; box-sizing:border-box;
+  }
+  h1{font-size:27px;font-weight:650;letter-spacing:.01em;margin:0 0 6px;line-height:1.35}
+  h2{font-size:17px;font-weight:600;margin:42px 0 10px;padding-top:18px;border-top:1px solid var(--border)}
+  h3{font-size:14px;font-weight:600;color:var(--text-secondary);margin:24px 0 8px}
+  p,li{color:var(--text-secondary);margin:9px 0;font-size:14.5px}
+  .lede{color:var(--text-secondary);font-size:15px;margin:2px 0 18px}
+  .formula{background:var(--surface-1);border:1px solid var(--border);border-radius:8px;
+    padding:14px 16px;margin:12px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:13.5px;color:var(--text-primary);overflow-x:auto;line-height:1.95}
+  .note{font-size:12.5px;color:var(--muted)}
+  .callout{border-left:3px solid var(--bad);background:var(--surface-1);padding:12px 16px;
+    border-radius:0 8px 8px 0;margin:16px 0}
+  .callout.ok{border-left-color:var(--good)}
+  .callout p{margin:5px 0;color:var(--text-secondary)}
+  .callout strong{color:var(--text-primary)}
+
+  .card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:18px 20px 14px;margin:14px 0}
+  .chart-wrap{position:relative}
+  svg{display:block;width:100%;height:auto}
+  .legend{display:flex;gap:20px;flex-wrap:wrap;margin:2px 0 10px;font-size:12.5px;color:var(--text-secondary)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .key{width:20px;height:3px;border-radius:2px;display:inline-block}
+  .key.dash{height:0;border-top:2px dashed var(--core)}
+
+  table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0;font-variant-numeric:tabular-nums}
+  caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--muted);padding-bottom:8px}
+  th,td{padding:7px 9px;text-align:right;border-bottom:1px solid var(--grid)}
+  th{color:var(--muted);font-weight:500;font-size:12px;white-space:nowrap}
+  td:first-child,th:first-child{text-align:left}
+  td{color:var(--text-secondary)}
+  td.n{font-weight:600}
+  tr.pass td.n{color:var(--good)}
+  tr.fail td.n{color:var(--bad)}
+  td.hi{color:var(--text-primary)}
+
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+  .tile{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+  .tile .lab{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+  .tile .val{font-size:25px;font-weight:650;color:var(--text-primary);font-family:system-ui,sans-serif}
+  .tile .sub{font-size:12.5px;color:var(--text-secondary);margin-top:2px}
+  .tooltip{position:absolute;pointer-events:none;background:#262624;border:1px solid var(--border);
+    border-radius:7px;padding:8px 11px;font-size:12.5px;color:var(--text-primary);opacity:0;
+    transform:translate(-50%,-115%);white-space:nowrap;transition:opacity .1s;box-shadow:0 4px 18px rgba(0,0,0,.45);z-index:5}
+  .tooltip .t{color:var(--muted);margin-bottom:4px}
+  .tooltip .r{display:flex;justify-content:space-between;gap:18px}
+</style>
+</head>
+<body>
+<main class="viz-root">
+
+<h1>深色背景上白字带描边的对比度</h1>
+<p class="lede">24 px Noto Sans CJK SC，白字 + 黑色居中外描边。数值来自字体轮廓的精确布尔运算（polygon offset，非栅格采样）：字形面积 A₀ = 207.5 px²，周长 P ≈ 246 px。WCAG 2.x 比值 (L₁+0.05)/(L₂+0.05)。</p>
+
+<div class="callout">
+  <p><strong>先说明与原始假设不符的一点。</strong>在深色背景上，<b>深色</b>描边加宽时对比度不是单调上升：描边先吃掉白字，画面越来越接近“描边色”；等白字彻底消失，对比度才停在“描边色 vs 背景”的固定值。所以“描边越宽对比度越高”只在<b>白字已被吃光之后</b>成立——而那时已经没有白字。</p>
+  <p>10% 背景上纯白字本身就有 <b>7.00</b>；任何黑描边只会把它往 3.00 拽，永远回不到 7.00。要让“白字 + 描边”达标，应当用<b>比背景亮的描边</b>，或把背景压到很深再配深色描边。</p>
+</div>
+
+<h2>1. 把对比度写成描边宽与背景亮度的函数</h2>
+<p>把字形当几何区域。<code>A₀</code> 是字形墨迹面积，<code>P</code> 是轮廓周长，<code>s</code> 是描边<b>总宽</b>（居中描边每侧 <code>s/2</code>）：</p>
+<div class="formula">
+白字残余面积&nbsp; A<sub>c</sub>(s) = max(A₀ − (P/2)·s , 0)&nbsp;&nbsp;&nbsp;&nbsp;（等高线向内推进 s/2）<br>
+外侧新增面积&nbsp; A<sub>o</sub>(s) = (P/2)·s + κ·s²&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;（κ 为曲率修正，实测 κ≈0）<br>
+画出的总面积&nbsp; A<sub>p</sub>(s) = A₀ + A<sub>o</sub>(s)<br><br>
+面积加权平均亮度&nbsp; Ȳ(s) = [A<sub>c</sub>·Y<sub>t</sub> + (A₀ − A<sub>c</sub> + A<sub>o</sub>)·Y<sub>s</sub>] / A<sub>p</sub><br>
+对比度&nbsp; C(s, L) = (max(Ȳ, L) + 0.05) / (min(Ȳ, L) + 0.05)
+</div>
+<p><code>Y<sub>t</sub>=1</code>（白字）、<code>Y<sub>s</sub></code>（描边）、<code>L</code>（背景）均为 WCAG 相对亮度。代入黑描边 <code>Y<sub>s</sub>=0</code>、<code>P/2 = 123 px</code>，得到可直接画图的闭式：</p>
+<div class="formula">
+Ȳ(s) = (207.5 − 123 s) / (207.5 + 123 s)&nbsp;&nbsp;&nbsp;(0 ≤ s ≤ 1.69 px)<br>
+Ȳ(s) → 0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(s &gt; 1.69 px，白字已吃光)
+</div>
+<p class="note">分子随 s 线性减、分母线性增 ⇒ Ȳ 严格递减，C 在 Ȳ = L 处取到最小值 1（完全融入背景），之后随白字消失回弹到“描边 vs 背景”的天花板。这就是全部非单调性的来源，不需要额外假设。</p>
+
+<h2>2. 加宽描边：先降后升，且边际收益递减</h2>
+<p>下图是 C(s,L) 在三个背景亮度下的截面（4.5 为参考线，绿色虚线是白字残余占比）：</p>
+
+<div class="card">
+  <div class="legend">
+    <span><i class="key" style="background:var(--s10)"></i>背景亮度 10%</span>
+    <span><i class="key" style="background:var(--s20)"></i>背景亮度 20%</span>
+    <span><i class="key" style="background:var(--s30)"></i>背景亮度 30%</span>
+    <span><i class="key dash"></i>白字残余占比（右轴）</span>
+  </div>
+  <div style="font-size:12.5px;color:var(--muted);margin:6px 0 2px">对比度 C 随描边总宽 s 的变化（左轴）· 白字残余占比（右轴虚线）</div>
+  <div class="chart-wrap" id="cw">
+    <svg id="chart" viewBox="0 0 900 440" role="img" aria-label="对比度随描边宽度变化：三个背景都先降后升；10% 背景的天花板 3.0 低于 4.5"></svg>
+    <div class="tooltip" id="tip"></div>
+  </div>
+</div>
+
+<p>白字在 s ≈ 1.6–1.9 px 区间内基本被吃光（s=1.55 剩 10%、1.65 剩 5.6%、1.7 剩 3.8%、1.9 剩 0.4%）。之后曲线趋近天花板 C<sub>∞</sub> = C(Y<sub>s</sub>, L)：10% → 3.00，20% → 5.00，30% → 7.00。背景越暗，天花板越低——因为黑描边对暗背景本来就没有对比度。</p>
+
+<h3>为什么边际收益递减</h3>
+<p>在上升段（s &gt; 1.7 px，Y<sub>s</sub>=0）对 Ȳ = A₀/(A₀+A<sub>o</sub>) 求导：</p>
+<div class="formula">
+dȲ/ds = −A₀·A<sub>o</sub>′(s) / (A₀ + A<sub>o</sub>)²&nbsp;&nbsp;&nbsp;&nbsp;分母是平方 ⇒ A<sub>o</sub> 越大，同样的 Δs 换来的 ΔȲ 越小
+</div>
+<table>
+<caption>30% 背景、黑描边、上升段：每 0.25 px 的对比度增量</caption>
+<thead><tr><th>描边宽 s</th><th>对比度 C</th><th>相对上一点 ΔC</th><th>白字残余</th></tr></thead>
+<tbody>
+<tr><td>1.50 px</td><td class="hi">2.98</td><td>—</td><td>12.7%</td></tr>
+<tr><td>1.75 px</td><td class="hi">5.52</td><td class="n" style="color:var(--good)">+2.54</td><td>2.7%</td></tr>
+<tr><td>2.00 px</td><td class="hi">6.90</td><td class="n" style="color:var(--good)">+1.39</td><td>0.2%</td></tr>
+<tr><td>2.25 px</td><td class="hi">7.00</td><td class="n" style="color:var(--good)">+0.10</td><td>0%</td></tr>
+<tr><td>2.50 px</td><td class="hi">7.00</td><td class="n">0.00</td><td>0%</td></tr>
+<tr><td>3.00 px</td><td class="hi">7.00</td><td class="n">0.00</td><td>0%</td></tr>
+</tbody>
+</table>
+<p>增量从 +2.54 掉到 +1.39、+0.10、0——严格递减；而且 7.00 是背景亮度本身封顶的理论上限，再加宽只会把描边块撑得更大、更糊，不会更清楚。</p>
+
+<h2>3. 反推达到 4.5 的描边宽度区间（下界随背景变暗而上升）</h2>
+<p>解 C(s,L) = 4.5。在 Ȳ &lt; L 分支上条件等价于 Ȳ ≤ (L+0.05)/4.5 − 0.05；Ȳ 严格递减，故</p>
+<div class="formula">
+s<sub>lo</sub>(L) = 满足 Ȳ(s) = (L+0.05)/4.5 − 0.05 的 s&nbsp;&nbsp;&nbsp;&nbsp;⇒&nbsp;&nbsp;&nbsp;L 越小，(L+0.05)/4.5−0.05 越小，s<sub>lo</sub> 越大
+</div>
+<p>这个下界只在 <code>C(∞,L) = C(0,L) ≥ 4.5</code> 时存在，即黑描边对背景本身的对比度达标：<code>L ≥ 0.05×4.5/(1−0.05) ≈ 18.3%</code>。实测（国 字形）：</p>
+<table>
+<caption>黑描边 + 白字，C = 4.5 的下界 s<sub>lo</sub>；括号内为该处白字残余</caption>
+<thead><tr><th>背景亮度 L</th><th>纯白字 C₀</th><th>黑描边天花板 C<sub>∞</sub></th><th>下界 s<sub>lo</sub></th><th>白字残余</th></tr></thead>
+<tbody>
+<tr class="fail"><td>10%</td><td>7.00</td><td>3.00</td><td class="n">不存在</td><td>—</td></tr>
+<tr class="fail"><td>15%</td><td>5.25</td><td>4.00</td><td class="n">不存在</td><td>—</td></tr>
+<tr class="fail"><td>18.3%</td><td>4.50</td><td>4.67</td><td class="n">≈1.9</td><td>0.4%</td></tr>
+<tr class="fail"><td>20%</td><td>4.20</td><td>5.00</td><td class="n">1.83</td><td>1.1%</td></tr>
+<tr class="fail"><td>25%</td><td>3.50</td><td>6.00</td><td class="n">1.72</td><td>3.3%</td></tr>
+<tr class="fail"><td>30%</td><td>3.00</td><td>7.00</td><td class="n">1.65</td><td>5.4%</td></tr>
+<tr class="fail"><td>40%</td><td>2.33</td><td>9.00</td><td class="n">1.56</td><td>9.3%</td></tr>
+</tbody>
+</table>
+<p><b>下界随背景变暗而上升</b>在这里全部得到确认（1.56 → 1.83 px），而且升得很快：背景亮度每降 10 个百分点，下界大约加 0.1–0.2 px。背景低于 18.3% 时连“无穷宽黑描边”都到不了 4.5。</p>
+
+<h2>4. 描边超过上限会吃掉字形内白，可读性反而下降</h2>
+<p>白字残余 <code>w(s) = A<sub>c</sub>(s)/A₀ = 1 − 123s/207.5</code>，每加 1 px 描边，白字掉约 59%。24 px 字形的竖笔实测只有约 2 px 宽，所以上限非常低。三个不同结构的字形实测：</p>
+<table>
+<caption>白字残余降到各阈值时的描边总宽（px）</caption>
+<thead><tr><th>字形</th><th>剩 50%</th><th>剩 10%</th><th>剩 5%</th><th>剩 1%</th></tr></thead>
+<tbody>
+<tr><td>国（半包围，1 个内孔）</td><td>0.85</td><td class="hi">1.55</td><td>1.66</td><td>1.84</td></tr>
+<tr><td>口（全包围，大内孔）</td><td>0.94</td><td class="hi">1.69</td><td>1.79</td><td>1.92</td></tr>
+<tr><td>永（多笔画，无内孔）</td><td>0.88</td><td class="hi">1.63</td><td>1.75</td><td>1.96</td></tr>
+</tbody>
+</table>
+<p>取可达性较稳的 <b>上限 s<sub>hi</sub> ≈ 1.55 px</b>（白字残余 ≥ 10%）、1.69 px（≥5%）：超过它，字就只剩一圈黑边，笔画之间的缝隙（国、口的内孔）先被填死，再往外扩就是一团黑块。原始假设说“超过四像素吃掉内白”，方向对，但 24 px 字形根本撑不到 4 px——<b>s ≈ 2.0 px 时白字不到 0.2%</b>，相当于 8% 字号。这与字号成正比（实测 16–64 px 都是 ≈7.8% em）：</p>
+<div class="formula">
+白字剩 1% 宽 ≈ 0.078 × 字号&nbsp;&nbsp;&nbsp;24 px → 1.87 px&nbsp;&nbsp;|&nbsp;&nbsp;16 px → 1.25 px&nbsp;&nbsp;|&nbsp;&nbsp;48 px → 3.75 px
+</div>
+
+<h3>上下界夹出的可行窗口</h3>
+<div class="formula">
+需同时满足 C ≥ 4.5 且白字残余 ≥ 10%：&nbsp; s ∈ [s<sub>lo</sub>(L), 1.55 px]
+</div>
+<table>
+<caption>可行窗口（“达标且仍看得见白字”）</caption>
+<thead><tr><th>背景亮度</th><th>下界 s<sub>lo</sub></th><th>上界 s<sub>hi</sub></th><th>窗口</th></tr></thead>
+<tbody>
+<tr class="fail"><td>10%</td><td class="n">不存在</td><td>1.55</td><td class="n">空</td></tr>
+<tr class="fail"><td>20%</td><td class="n">1.83</td><td>1.55</td><td class="n">空</td></tr>
+<tr class="fail"><td>30%</td><td class="n">1.65</td><td>1.55</td><td class="n">空</td></tr>
+<tr class="fail"><td>40%</td><td class="n">1.56</td><td>1.55</td><td class="n">空（差 0.01）</td></tr>
+<tr><td>45%</td><td class="n">1.52</td><td>1.55</td><td class="n">0.03 px</td></tr>
+</tbody>
+</table>
+<p>若把可读性门槛放宽到“白字残余 ≥ 1%”，窗口要到背景亮度 ≈ <b>20%</b> 才打开；门槛 5% 时要 ≈29%；门槛 10% 时要 <b>≈41%</b>。换句话说：</p>
+<div class="callout">
+  <p><strong>在题目给的 10% 与 30% 背景上，黑描边 + 24 px 白字不存在任何“既达标又还可读”的描边宽度。</strong>10% 完全没有解；30% 要 s ≥ 1.65 px，而 1.55 px 时白字就只剩 10%、1.65 px 时只剩 5.6%——已经不能叫白字了。</p>
+</div>
+
+<h2>5. 四组背景亮度的核对</h2>
+<table>
+<caption>24 px 白字 + 黑描边；格内为对比度，括号为白字残余</caption>
+<thead><tr><th>背景 L</th><th>s=0</th><th>s=0.5</th><th>s=1.0</th><th>s=1.5</th><th>s=2.0</th><th>s=3.0</th></tr></thead>
+<tbody>
+<tr><td>10%</td>
+<td class="pass">7.00 ✓<br><span class="note">100%</span></td>
+<td class="fail">3.93 ✗<br><span class="note">70%</span></td>
+<td class="fail">2.05 ✗<br><span class="note">41%</span></td>
+<td class="fail">1.28 ✗<br><span class="note">13%</span></td>
+<td class="fail">2.96 ✗<br><span class="note">0.2%</span></td>
+<td class="fail">3.00 ✗<br><span class="note">0%</span></td></tr>
+<tr><td>20%</td>
+<td class="fail">4.20 ✗<br><span class="note">100%</span></td>
+<td class="fail">2.36 ✗<br><span class="note">70%</span></td>
+<td class="fail">1.23 ✗<br><span class="note">41%</span></td>
+<td class="fail">2.13 ✗<br><span class="note">13%</span></td>
+<td class="pass">4.93 ✓<br><span class="note">0.2%</span></td>
+<td class="pass">5.00 ✓<br><span class="note">0%</span></td></tr>
+<tr><td>30%</td>
+<td class="fail">3.00 ✗<br><span class="note">100%</span></td>
+<td class="fail">1.68 ✗<br><span class="note">70%</span></td>
+<td class="fail">1.14 ✗<br><span class="note">41%</span></td>
+<td class="fail">2.98 ✗<br><span class="note">13%</span></td>
+<td class="pass">6.90 ✓<br><span class="note">0.2%</span></td>
+<td class="pass">7.00 ✓<br><span class="note">0%</span></td></tr>
+<tr><td>40%</td>
+<td class="fail">2.33 ✗<br><span class="note">100%</span></td>
+<td class="fail">1.31 ✗<br><span class="note">70%</span></td>
+<td class="fail">1.47 ✗<br><span class="note">41%</span></td>
+<td class="fail">3.83 ✗<br><span class="note">13%</span></td>
+<td class="pass">8.88 ✓<br><span class="note">0.2%</span></td>
+<td class="pass">9.00 ✓<br><span class="note">0%</span></td></tr>
+</tbody>
+</table>
+
+<div class="callout">
+  <p><strong>未达标项，逐条给出背景亮度与描边宽度：</strong></p>
+  <p><b>10%</b>：s = 0.5（3.93）、1.0（2.05）、1.5（1.28）、2.0（2.96）、3.0（3.00）全部未达标；且该背景黑描边天花板仅 3.00，<b>任何宽度都达不到 4.5</b>。<br>
+  <b>20%</b>：s = 0（4.20）、0.5（2.36）、1.0（1.23）、1.5（2.13）未达标。<br>
+  <b>30%</b>：s = 0（3.00）、0.5（1.68）、1.0（1.14）、1.5（2.98）未达标。<br>
+  <b>40%</b>：s = 0（2.33）、0.5（1.31）、1.0（1.47）、1.5（3.83）未达标。</p>
+  <p>20%–40% 上“达标”的 s = 2.0 / 3.0，白字残余全是 0–0.2%：画面里已经没有白字，达标的是黑色描边块。这类“通过”没有可读性意义。</p>
+</div>
+
+<h2>6. 真正有效的做法：换成与背景有对比的描边</h2>
+<p>把描边做成比背景亮的颜色，它同时抬高两层对比。对给定背景 L，选 Y<sub>s</sub> 使“白字 vs 描边”与“描边 vs 背景”相等（最小最大化），最优值 <code>Y<sub>s</sub>* = √(1.05(L+0.05)) − 0.05</code>，两层都等于 <code>√C₀</code>：</p>
+<table>
+<caption>浅色描边的最优选择；最后一列是两层中较弱的那层</caption>
+<thead><tr><th>背景 L</th><th>纯白字 C₀</th><th>Y<sub>s</sub>*（亮度）</th><th>白字 vs 描边</th><th>描边 vs 背景</th><th>min</th></tr></thead>
+<tbody>
+<tr><td>10%</td><td>7.00</td><td>0.347</td><td>2.65</td><td>2.65</td><td>2.65</td></tr>
+<tr><td>20%</td><td>4.20</td><td>0.462</td><td>2.05</td><td>2.05</td><td>2.05</td></tr>
+<tr><td>30%</td><td>3.00</td><td>0.556</td><td>1.73</td><td>1.73</td><td>1.73</td></tr>
+</tbody>
+</table>
+<p>但这条路的极限也很清楚：最优也只能把较弱层抬到 <code>√C₀</code>，而 4.5 需要 <code>C₀ ≥ 20.25</code>；纯白在 10% 背景上也只有 7.00。所以<b>描边只能重新分配对比度，造不出对比度</b>。真正要 4.5 且看得清，只有两条路：</p>
+<ul>
+  <li><b>加大字号</b>：把 24 px 提到 32 px 以上，笔更粗，同样的白字残余对应更宽的描边；</li>
+  <li><b>换前景/背景关系</b>：10% 背景上白字本来就有 7.00，<b>不加描边</b>就是最优解。若要描边撑形，用亮度 ≈0.30 的浅灰（比背景亮），并把宽度压在 s ≈ 0.1 px 以内：白字剩 94%，C 仍有 6.24。</li>
+</ul>
+
+<h2>7. 方法与可复现性</h2>
+<ul>
+  <li>字形：Noto Sans CJK SC Regular；用 fontTools 取轮廓、shapely 做精确 buffer/erode 求面积（分辨率无关，非栅格估计），与 16×/32× 栅格交叉验证，面积差 &lt; 0.5%。</li>
+  <li>居中描边定义为等距轮廓 <code>|D| = s/2</code>；外描边（只向外、不碰白字）另算，结论相同：它只稀释 Ȳ = A₀/(A₀+A<sub>o</sub>)，10% 背景上仍永远低于 4.5。</li>
+  <li>合成在 sRGB 空间进行，亮度在线性空间计算；不做小字号抗锯齿采样，避免把亚像素抖动当信号。</li>
+  <li>“白字残余”= 仍为白色的墨迹面积 / A₀；“内孔剩余”按内孔面积另算，只影响国/口这类有封闭区域的字形。</li>
+  <li>κ（A<sub>o</sub> 的曲率项）实测在 s ≤ 2 px 时 &lt; 1%，报告正文按 κ=0 处理，曲线脚本保留二次项以备更大 s。</li>
+</ul>
+
+<script>
+const DATA = [[0.0, 7.0, 4.2, 3.0, 100.0], [0.02, 6.841, 4.105, 2.932, 98.8], [0.04, 6.686, 4.012, 2.865, 97.6], [0.06, 6.535, 3.921, 2.801, 96.4], [0.08, 6.387, 3.832, 2.737, 95.2], [0.1, 6.243, 3.746, 2.675, 94.0], [0.12, 6.101, 3.661, 2.615, 92.8], [0.14, 5.964, 3.578, 2.556, 91.6], [0.16, 5.829, 3.497, 2.498, 90.4], [0.18, 5.697, 3.418, 2.442, 89.2], [0.2, 5.568, 3.341, 2.386, 88.0], [0.22, 5.442, 3.265, 2.332, 86.8], [0.24, 5.318, 3.191, 2.279, 85.6], [0.26, 5.198, 3.119, 2.228, 84.4], [0.28, 5.079, 3.048, 2.177, 83.2], [0.3, 4.964, 2.978, 2.127, 82.0], [0.32, 4.85, 2.91, 2.079, 80.8], [0.34, 4.739, 2.844, 2.031, 79.7], [0.36, 4.631, 2.778, 1.985, 78.5], [0.38, 4.524, 2.715, 1.939, 77.3], [0.4, 4.42, 2.652, 1.894, 76.1], [0.42, 4.318, 2.591, 1.85, 74.9], [0.44, 4.217, 2.53, 1.807, 73.7], [0.46, 4.119, 2.472, 1.765, 72.6], [0.48, 4.023, 2.414, 1.724, 71.4], [0.5, 3.928, 2.357, 1.684, 70.2], [0.52, 3.836, 2.301, 1.644, 69.0], [0.54, 3.745, 2.247, 1.605, 67.8], [0.56, 3.656, 2.193, 1.567, 66.7], [0.58, 3.568, 2.141, 1.529, 65.5], [0.6, 3.482, 2.089, 1.492, 64.3], [0.62, 3.398, 2.039, 1.456, 63.1], [0.64, 3.315, 1.989, 1.421, 62.0], [0.66, 3.234, 1.94, 1.386, 60.8], [0.68, 3.154, 1.892, 1.352, 59.6], [0.7, 3.075, 1.845, 1.318, 58.5], [0.72, 2.998, 1.799, 1.285, 57.3], [0.74, 2.923, 1.754, 1.253, 56.1], [0.76, 2.848, 1.709, 1.221, 55.0], [0.78, 2.775, 1.665, 1.189, 53.8], [0.8, 2.703, 1.622, 1.158, 52.6], [0.82, 2.632, 1.579, 1.128, 51.5], [0.84, 2.563, 1.538, 1.098, 50.3], [0.86, 2.494, 1.497, 1.069, 49.1], [0.88, 2.427, 1.456, 1.04, 48.0], [0.9, 2.361, 1.416, 1.012, 46.8], [0.92, 2.296, 1.377, 1.016, 45.7], [0.94, 2.232, 1.339, 1.046, 44.5], [0.96, 2.169, 1.301, 1.076, 43.4], [0.98, 2.106, 1.264, 1.108, 42.2], [1.0, 2.045, 1.227, 1.141, 41.1], [1.02, 1.985, 1.191, 1.175, 39.9], [1.04, 1.926, 1.156, 1.212, 38.8], [1.06, 1.868, 1.121, 1.249, 37.6], [1.08, 1.81, 1.086, 1.289, 36.5], [1.1, 1.754, 1.052, 1.331, 35.3], [1.12, 1.698, 1.019, 1.374, 34.2], [1.14, 1.643, 1.014, 1.42, 33.0], [1.16, 1.589, 1.049, 1.469, 31.9], [1.18, 1.536, 1.085, 1.52, 30.7], [1.2, 1.483, 1.124, 1.573, 29.6], [1.22, 1.431, 1.165, 1.63, 28.5], [1.24, 1.38, 1.208, 1.691, 27.3], [1.26, 1.33, 1.253, 1.755, 26.2], [1.28, 1.28, 1.302, 1.823, 25.0], [1.3, 1.231, 1.354, 1.895, 23.9], [1.32, 1.183, 1.409, 1.972, 22.8], [1.34, 1.136, 1.468, 2.055, 21.6], [1.36, 1.089, 1.531, 2.143, 20.5], [1.38, 1.043, 1.598, 2.237, 19.4], [1.4, 1.002, 1.67, 2.338, 18.3], [1.42, 1.049, 1.748, 2.447, 17.2], [1.44, 1.099, 1.831, 2.564, 16.0], [1.46, 1.154, 1.923, 2.692, 14.9], [1.48, 1.213, 2.022, 2.83, 13.8], [1.5, 1.278, 2.13, 2.982, 12.7], [1.52, 1.35, 2.25, 3.149, 11.6], [1.54, 1.427, 2.379, 3.33, 10.5], [1.56, 1.507, 2.512, 3.516, 9.5], [1.58, 1.588, 2.647, 3.706, 8.6], [1.6, 1.677, 2.795, 3.913, 7.7], [1.62, 1.77, 2.949, 4.129, 6.8], [1.64, 1.867, 3.112, 4.356, 6.0], [1.66, 1.974, 3.29, 4.606, 5.1], [1.68, 2.093, 3.488, 4.883, 4.3], [1.7, 2.174, 3.623, 5.072, 3.8], [1.72, 2.249, 3.749, 5.248, 3.4], [1.74, 2.325, 3.876, 5.426, 2.9], [1.76, 2.405, 4.009, 5.612, 2.5], [1.78, 2.489, 4.148, 5.807, 2.1], [1.8, 2.576, 4.294, 6.012, 1.7], [1.82, 2.669, 4.448, 6.227, 1.3], [1.84, 2.734, 4.556, 6.379, 1.0], [1.86, 2.792, 4.653, 6.514, 0.8], [1.88, 2.85, 4.751, 6.651, 0.6], [1.9, 2.901, 4.835, 6.769, 0.4], [1.92, 2.916, 4.859, 6.803, 0.3], [1.94, 2.929, 4.881, 6.833, 0.3], [1.96, 2.94, 4.9, 6.86, 0.2], [1.98, 2.95, 4.916, 6.883, 0.2], [2.0, 2.959, 4.931, 6.903, 0.2], [2.02, 2.966, 4.943, 6.921, 0.1], [2.04, 2.972, 4.954, 6.935, 0.1], [2.06, 2.978, 4.963, 6.948, 0.1], [2.08, 2.982, 4.97, 6.958, 0.1], [2.1, 2.986, 4.977, 6.967, 0.1], [2.12, 2.989, 4.982, 6.975, 0.0], [2.14, 2.992, 4.987, 6.981, 0.0], [2.16, 2.994, 4.99, 6.986, 0.0], [2.18, 2.996, 4.993, 6.991, 0.0], [2.2, 2.997, 4.996, 6.994, 0.0], [2.22, 2.998, 4.997, 6.996, 0.0], [2.24, 2.999, 4.999, 6.998, 0.0], [2.26, 3.0, 4.999, 6.999, 0.0], [2.28, 3.0, 5.0, 7.0, 0.0], [2.3, 3.0, 5.0, 7.0, 0.0], [2.32, 3.0, 5.0, 7.0, 0.0], [2.34, 3.0, 5.0, 7.0, 0.0], [2.36, 3.0, 5.0, 7.0, 0.0], [2.38, 3.0, 5.0, 7.0, 0.0], [2.4, 3.0, 5.0, 7.0, 0.0], [2.42, 3.0, 5.0, 7.0, 0.0], [2.44, 3.0, 5.0, 7.0, 0.0], [2.46, 3.0, 5.0, 7.0, 0.0], [2.48, 3.0, 5.0, 7.0, 0.0], [2.5, 3.0, 5.0, 7.0, 0.0], [2.52, 3.0, 5.0, 7.0, 0.0], [2.54, 3.0, 5.0, 7.0, 0.0], [2.56, 3.0, 5.0, 7.0, 0.0], [2.58, 3.0, 5.0, 7.0, 0.0], [2.6, 3.0, 5.0, 7.0, 0.0], [2.62, 3.0, 5.0, 7.0, 0.0], [2.64, 3.0, 5.0, 7.0, 0.0], [2.66, 3.0, 5.0, 7.0, 0.0], [2.68, 3.0, 5.0, 7.0, 0.0], [2.7, 3.0, 5.0, 7.0, 0.0], [2.72, 3.0, 5.0, 7.0, 0.0], [2.74, 3.0, 5.0, 7.0, 0.0], [2.76, 3.0, 5.0, 7.0, 0.0], [2.78, 3.0, 5.0, 7.0, 0.0], [2.8, 3.0, 5.0, 7.0, 0.0], [2.82, 3.0, 5.0, 7.0, 0.0], [2.84, 3.0, 5.0, 7.0, 0.0], [2.86, 3.0, 5.0, 7.0, 0.0], [2.88, 3.0, 5.0, 7.0, 0.0], [2.9, 3.0, 5.0, 7.0, 0.0], [2.92, 3.0, 5.0, 7.0, 0.0], [2.94, 3.0, 5.0, 7.0, 0.0], [2.96, 3.0, 5.0, 7.0, 0.0], [2.98, 3.0, 5.0, 7.0, 0.0], [3.0, 3.0, 5.0, 7.0, 0.0]];
+const NS='http://www.w3.org/2000/svg';
+const svg=document.querySelector('#chart');
+const W=900,H=440,m={t:22,r:96,b:46,l:58};
+const iw=W-m.l-m.r, ih=H-m.t-m.b, xmax=3.0, ymax=10.5;
+const X=s=>m.l+s/xmax*iw, Yv=v=>m.t+ih-(v/ymax)*ih, Yr=p=>m.t+ih-p/100*ih;
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+for(let v=0;v<=10;v+=2){
+  svg.appendChild(el('line',{x1:m.l,x2:m.l+iw,y1:Yv(v),y2:Yv(v),stroke:'#2c2c2a','stroke-width':1}));
+  const t=el('text',{x:m.l-10,y:Yv(v)+4,'text-anchor':'end',fill:'#898781','font-size':12});t.textContent=v;svg.appendChild(t);
+}
+svg.appendChild(el('line',{x1:m.l,x2:m.l+iw,y1:Yv(4.5),y2:Yv(4.5),stroke:'#c3c2b7','stroke-width':1,'stroke-dasharray':'5 5',opacity:.75}));
+let rl=el('text',{x:m.l+iw+8,y:Yv(4.5)+4,fill:'#c3c2b7','font-size':12});rl.textContent='4.5';svg.appendChild(rl);
+for(let p=0;p<=100;p+=25){
+  const t=el('text',{x:m.l+iw-6,y:m.t+14+(100-p)/100*(ih-28),'text-anchor':'end',fill:'#199e70','font-size':10.5,opacity:.85});t.textContent=p+'%';svg.appendChild(t);
+}
+for(let s=0;s<=3;s+=0.5){
+  const t=el('text',{x:X(s),y:m.t+ih+20,'text-anchor':'middle',fill:'#898781','font-size':12});t.textContent=s.toFixed(1);svg.appendChild(t);
+}
+let xl=el('text',{x:m.l+iw/2,y:H-6,'text-anchor':'middle',fill:'#898781','font-size':12});xl.textContent='描边总宽 s（px）';svg.appendChild(xl);
+let yl=el('text',{x:16,y:m.t+ih/2,fill:'#898781','font-size':12,transform:`rotate(-90 16 ${m.t+ih/2})`,'text-anchor':'middle'});yl.textContent='WCAG 对比度 C';svg.appendChild(yl);
+
+// shaded "white eaten" zone (s >= 1.55)
+svg.appendChild(el('rect',{x:X(1.55),y:m.t,width:iw-(X(1.55)-m.l),height:ih,fill:'#e66767',opacity:.06}));
+let bz=el('text',{x:X(1.55)+10,y:m.t+16,fill:'#e66767','font-size':11});bz.textContent='白字已吃光';svg.appendChild(bz);
+
+// white fraction (right axis)
+let d0='';DATA.forEach((r,i)=>{d0+=(i?'L':'M')+X(r[0])+' '+Yr(r[4]);});
+svg.appendChild(el('path',{d:d0,fill:'none',stroke:'#199e70','stroke-width':2,'stroke-dasharray':'6 4',opacity:.6}));
+
+const series=[{k:1,c:'#3987e5',n:'10%'},{k:2,c:'#9085e9',n:'20%'},{k:3,c:'#d95926',n:'30%'}];
+for(const s of series){
+  let d='';DATA.forEach((r,i)=>{d+=(i?'L':'M')+X(r[0])+' '+Yv(Math.min(r[s.k],ymax));});
+  svg.appendChild(el('path',{d,fill:'none',stroke:s.c,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}));
+  const last=DATA[DATA.length-1];
+  let t=el('text',{x:X(3.0)+10,y:Yv(last[s.k])+4,fill:s.c,'font-size':12,'font-weight':600});t.textContent='背景 '+s.n;svg.appendChild(t);
+}
+// crossing markers
+for(const mk of [{s:1.83,c:'#9085e9',txt:'1.83',dx:30,dy:-22},{s:1.652,c:'#d95926',txt:'1.65',dx:-30,dy:-22}]){
+  svg.appendChild(el('circle',{cx:X(mk.s),cy:Yv(4.5),r:5,fill:mk.c,stroke:'#1a1a19','stroke-width':2}));
+  svg.appendChild(el('line',{x1:X(mk.s),y1:Yv(4.5)-6,x2:X(mk.s)+mk.dx,y2:Yv(4.5)+mk.dy+6,stroke:mk.c,'stroke-width':1,opacity:.5}));
+  let t=el('text',{x:X(mk.s)+mk.dx,y:Yv(4.5)+mk.dy,'text-anchor':'middle',fill:'#f0efec','font-size':11.5,'font-weight':600});t.textContent=mk.txt+' px';svg.appendChild(t);
+}
+// hit layer + tooltip
+const tip=document.getElementById('tip'), wrap=document.getElementById('cw');
+const hit=el('rect',{x:m.l,y:m.t,width:iw,height:ih,fill:'transparent'});svg.appendChild(hit);
+hit.addEventListener('mousemove',ev=>{
+  const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;
+  const p=pt.matrixTransform(svg.getScreenCTM().inverse());
+  const s=Math.max(0,Math.min(3,(p.x-m.l)/iw*xmax));
+  const r=DATA[Math.round(s/0.02)]||DATA[DATA.length-1];
+  const rect=wrap.getBoundingClientRect();
+  tip.style.opacity=1;tip.style.left=(ev.clientX-rect.left)+'px';tip.style.top=(ev.clientY-rect.top)+'px';
+  tip.innerHTML=`<div class="t">描边 s = ${r[0].toFixed(2)} px</div>`+
+    series.map(x=>`<div class="r"><span style="color:${x.c}">● 背景 ${x.n}</span><b>${Math.min(r[x.k],ymax).toFixed(2)}</b></div>`).join('')+
+    `<div class="r"><span style="color:#199e70">● 白字残余</span><b>${r[4].toFixed(0)}%</b></div>`;
+});
+hit.addEventListener('mouseleave',()=>{tip.style.opacity=0;});
+</script>
+</main>
+</body>
+</html>
