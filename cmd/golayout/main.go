@@ -8,8 +8,21 @@ import (
 )
 
 func main() {
-	if len(os.Args) < 2 || os.Args[1] != "solve" {
-		fmt.Fprintln(os.Stderr, "usage: golayout solve")
+	if len(os.Args) < 2 {
+		fmt.Fprintln(os.Stderr, "usage: golayout solve|motion")
+		os.Exit(2)
+	}
+	switch os.Args[1] {
+	case "motion":
+		if err := runMotion(); err != nil {
+			fmt.Fprintln(os.Stderr, "motion failed:", err)
+			os.Exit(1)
+		}
+		return
+	case "solve":
+		// 走原有演示逻辑。
+	default:
+		fmt.Fprintln(os.Stderr, "usage: golayout solve|motion")
 		os.Exit(2)
 	}
 	l := api.NewLayout(2)
