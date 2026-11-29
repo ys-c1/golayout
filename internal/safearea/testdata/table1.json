@@ -1,0 +1,15 @@
+{
+  "name": "table1-360x640",
+  "screenW": 360,
+  "screenH": 640,
+  "elements": [
+    {"id": "topbar",  "x": 0,   "y": 0,   "w": 360, "h": 48},
+    {"id": "minimap", "x": 300, "y": 60,  "w": 50,  "h": 50},
+    {"id": "hp",      "x": 20,  "y": 500, "w": 120, "h": 20},
+    {"id": "skill",   "x": 330, "y": 520, "w": 40,  "h": 40},
+    {"id": "chat",    "x": 8,   "y": 300, "w": 100, "h": 60},
+    {"id": "buff",    "x": 40,  "y": 100, "w": 30,  "h": 30}
+  ],
+  "measuredClipped": ["topbar", "minimap", "skill", "chat"],
+  "measuredRatio": {"topbar": 0.902, "minimap": 0.771, "skill": 0.208, "chat": 0.934}
+}

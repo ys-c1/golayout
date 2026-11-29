@@ -1,0 +1,15 @@
+{
+  "name": "table4-390x844",
+  "screenW": 390,
+  "screenH": 844,
+  "elements": [
+    {"id": "banner",   "x": 0,   "y": 0,   "w": 390, "h": 54},
+    {"id": "mail",     "x": 360, "y": 60,  "w": 36,  "h": 36},
+    {"id": "bag",      "x": 320, "y": 700, "w": 44,  "h": 44},
+    {"id": "chat",     "x": 4,   "y": 400, "w": 120, "h": 80},
+    {"id": "buff",     "x": 30,  "y": 120, "w": 28,  "h": 28},
+    {"id": "ultimate", "x": 330, "y": 720, "w": 72,  "h": 72}
+  ],
+  "measuredClipped": ["banner", "mail", "chat", "ultimate"],
+  "measuredRatio": {"banner": 0.901, "mail": 0.185, "chat": 0.905, "ultimate": 0.506}
+}

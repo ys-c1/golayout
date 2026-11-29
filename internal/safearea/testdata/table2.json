@@ -1,0 +1,15 @@
+{
+  "name": "table2-375x667",
+  "screenW": 375,
+  "screenH": 667,
+  "elements": [
+    {"id": "banner",   "x": 10,  "y": 20,  "w": 360, "h": 60},
+    {"id": "score",    "x": 340, "y": 8,   "w": 30,  "h": 16},
+    {"id": "joystick", "x": 30,  "y": 480, "w": 110, "h": 110},
+    {"id": "map",      "x": 345, "y": 40,  "w": 18,  "h": 18},
+    {"id": "timer",    "x": 160, "y": 8,   "w": 60,  "h": 20},
+    {"id": "skill1",   "x": 0,   "y": 560, "w": 64,  "h": 64}
+  ],
+  "measuredClipped": ["banner", "score", "map", "skill1"],
+  "measuredRatio": {"banner": 0.939, "score": 0.415, "map": 0.419, "skill1": 0.763}
+}
