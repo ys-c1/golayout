@@ -1,0 +1,17 @@
+{
+  "id": "T3",
+  "title": "B-超宽类：名义宽度和 400px 超过 375px 容器，位置约束自洽也照样重叠",
+  "container_w": 375,
+  "gap": 5,
+  "chain": true,
+  "chain_priority": 0,
+  "right_bound": true,
+  "boxes": [
+    {"x": 0, "w": 90},
+    {"x": 95, "w": 85},
+    {"x": 185, "w": 80},
+    {"x": 270, "w": 75},
+    {"x": 350, "w": 70}
+  ],
+  "extra": []
+}

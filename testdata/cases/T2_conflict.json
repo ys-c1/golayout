@@ -1,0 +1,27 @@
+{
+  "id": "T2",
+  "title": "A-冲突类：宽度和 290px 放得下，但两条位置锚点互相矛盾（x3 钉在 x2 左侧）",
+  "container_w": 375,
+  "gap": 0,
+  "chain": false,
+  "right_bound": false,
+  "boxes": [
+    {"x": 0, "w": 60},
+    {"x": 70, "w": 60},
+    {"x": 140, "w": 50},
+    {"x": 150, "w": 60},
+    {"x": 250, "w": 60}
+  ],
+  "extra": [
+    {
+      "name": "矛盾: x3 - x2 <= 0 而 w2=50（要求 x3>=x2+50）",
+      "kind": "le",
+      "priority": 2,
+      "constant": 0,
+      "terms": [
+        {"box": 3, "field": "x", "coef": 1},
+        {"box": 2, "field": "x", "coef": -1}
+      ]
+    }
+  ]
+}
