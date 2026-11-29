@@ -1,0 +1,464 @@
+{
+  "params": {
+    "eventEpsilon": 1e-9,
+    "iterations": 64,
+    "layerChoices": [
+      2,
+      3,
+      4
+    ],
+    "residualBudgetPx": 1
+  },
+  "tables": {
+    "T1_hud_anchor": {
+      "title": "锚点层（层间无冲突）",
+      "vars": 4,
+      "runs": {
+        "2": {
+          "layers": 2,
+          "perLayerResidualPx": [
+            0,
+            0
+          ],
+          "finalMaxResidualPx": 0,
+          "overruleEventsTotal": 0,
+          "eventsPerSweepSteady": 0,
+          "victims": [],
+          "allBidirectionalEventsTotal": 0,
+          "allEventsPerSweepSteady": 0,
+          "freshPerSweepSteady": 0,
+          "worsenPerSweepSteady": 0,
+          "upliftCount_L_times_n": 0,
+          "upliftPx_L_times_gap": 0,
+          "withinBudget": true,
+          "flatFinalMaxPx": 0,
+          "pointDiffVsFlat": 0,
+          "crossCheckVsAPIPx": 0
+        },
+        "3": {
+          "layers": 3,
+          "perLayerResidualPx": [
+            0,
+            0,
+            0
+          ],
+          "finalMaxResidualPx": 0,
+          "overruleEventsTotal": 0,
+          "eventsPerSweepSteady": 0,
+          "victims": [],
+          "allBidirectionalEventsTotal": 0,
+          "allEventsPerSweepSteady": 0,
+          "freshPerSweepSteady": 0,
+          "worsenPerSweepSteady": 0,
+          "upliftCount_L_times_n": 0,
+          "upliftPx_L_times_gap": 0,
+          "withinBudget": true,
+          "flatFinalMaxPx": 0,
+          "pointDiffVsFlat": 0,
+          "crossCheckVsAPIPx": 0
+        },
+        "4": {
+          "layers": 4,
+          "perLayerResidualPx": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "finalMaxResidualPx": 0,
+          "overruleEventsTotal": 0,
+          "eventsPerSweepSteady": 0,
+          "victims": [],
+          "allBidirectionalEventsTotal": 0,
+          "allEventsPerSweepSteady": 0,
+          "freshPerSweepSteady": 0,
+          "worsenPerSweepSteady": 0,
+          "upliftCount_L_times_n": 0,
+          "upliftPx_L_times_gap": 0,
+          "withinBudget": true,
+          "flatFinalMaxPx": 0,
+          "pointDiffVsFlat": 0,
+          "crossCheckVsAPIPx": 0
+        }
+      },
+      "compare2v3LayerDeltaPx": {
+        "layer1_high_deltaPx": 0,
+        "layer2_deltaPx": 0,
+        "layer3_new_residualPx": 0
+      }
+    },
+    "T2_hud_combat": {
+      "title": "战斗层（挂载约束与绝对定位差 30px）",
+      "vars": 3,
+      "runs": {
+        "2": {
+          "layers": 2,
+          "perLayerResidualPx": [
+            15,
+            0
+          ],
+          "finalMaxResidualPx": 15,
+          "overruleEventsTotal": 127,
+          "eventsPerSweepSteady": 2,
+          "victims": [
+            {
+              "name": "DmgText.attach",
+              "by": "DmgText.x",
+              "eventsPerSweep": 2,
+              "peakPixel": 15,
+              "totalEvents": 127
+            }
+          ],
+          "allBidirectionalEventsTotal": 255,
+          "allEventsPerSweepSteady": 4,
+          "freshPerSweepSteady": 1,
+          "worsenPerSweepSteady": 1,
+          "upliftCount_L_times_n": 4,
+          "upliftPx_L_times_gap": 30,
+          "withinBudget": false,
+          "flatFinalMaxPx": 15,
+          "pointDiffVsFlat": 0,
+          "crossCheckVsAPIPx": 0
+        },
+        "3": {
+          "layers": 3,
+          "perLayerResidualPx": [
+            15,
+            0,
+            0
+          ],
+          "finalMaxResidualPx": 15,
+          "overruleEventsTotal": 127,
+          "eventsPerSweepSteady": 2,
+          "victims": [
+            {
+              "name": "DmgText.attach",
+              "by": "DmgText.x",
+              "eventsPerSweep": 2,
+              "peakPixel": 15,
+              "totalEvents": 127
+            }
+          ],
+          "allBidirectionalEventsTotal": 255,
+          "allEventsPerSweepSteady": 4,
+          "freshPerSweepSteady": 1,
+          "worsenPerSweepSteady": 1,
+          "upliftCount_L_times_n": 6,
+          "upliftPx_L_times_gap": 45,
+          "withinBudget": false,
+          "flatFinalMaxPx": 15,
+          "pointDiffVsFlat": 0,
+          "crossCheckVsAPIPx": 0
+        },
+        "4": {
+          "layers": 4,
+          "perLayerResidualPx": [
+            15,
+            0,
+            0,
+            0
+          ],
+          "finalMaxResidualPx": 15,
+          "overruleEventsTotal": 127,
+          "eventsPerSweepSteady": 2,
+          "victims": [
+            {
+              "name": "DmgText.attach",
+              "by": "DmgText.x",
+              "eventsPerSweep": 2,
+              "peakPixel": 15,
+              "totalEvents": 127
+            }
+          ],
+          "allBidirectionalEventsTotal": 255,
+          "allEventsPerSweepSteady": 4,
+          "freshPerSweepSteady": 1,
+          "worsenPerSweepSteady": 1,
+          "upliftCount_L_times_n": 8,
+          "upliftPx_L_times_gap": 60,
+          "withinBudget": false,
+          "flatFinalMaxPx": 15,
+          "pointDiffVsFlat": 0,
+          "crossCheckVsAPIPx": 0
+        }
+      },
+      "compare2v3LayerDeltaPx": {
+        "layer1_high_deltaPx": 0,
+        "layer2_deltaPx": 0,
+        "layer3_new_residualPx": 0
+      }
+    },
+    "T3_hud_skillbar": {
+      "title": "技能栏（三条挂载约束逐级放低，前两条各差 20px）",
+      "vars": 4,
+      "runs": {
+        "2": {
+          "layers": 2,
+          "perLayerResidualPx": [
+            15,
+            0
+          ],
+          "finalMaxResidualPx": 15,
+          "overruleEventsTotal": 191,
+          "eventsPerSweepSteady": 3,
+          "victims": [
+            {
+              "name": "SkillD.attach",
+              "by": "SkillC.attach",
+              "eventsPerSweep": 3,
+              "peakPixel": 15,
+              "totalEvents": 191
+            }
+          ],
+          "allBidirectionalEventsTotal": 576,
+          "allEventsPerSweepSteady": 9,
+          "freshPerSweepSteady": 1,
+          "worsenPerSweepSteady": 2,
+          "upliftCount_L_times_n": 6,
+          "upliftPx_L_times_gap": 30,
+          "withinBudget": false,
+          "flatFinalMaxPx": 15,
+          "pointDiffVsFlat": 0,
+          "crossCheckVsAPIPx": 0
+        },
+        "3": {
+          "layers": 3,
+          "perLayerResidualPx": [
+            15,
+            15,
+            0
+          ],
+          "finalMaxResidualPx": 15,
+          "overruleEventsTotal": 255,
+          "eventsPerSweepSteady": 4,
+          "victims": [
+            {
+              "name": "SkillC.attach",
+              "by": "SkillB.x",
+              "eventsPerSweep": 1,
+              "peakPixel": 10,
+              "totalEvents": 64
+            },
+            {
+              "name": "SkillD.attach",
+              "by": "SkillC.attach",
+              "eventsPerSweep": 3,
+              "peakPixel": 15,
+              "totalEvents": 191
+            }
+          ],
+          "allBidirectionalEventsTotal": 576,
+          "allEventsPerSweepSteady": 9,
+          "freshPerSweepSteady": 1,
+          "worsenPerSweepSteady": 3,
+          "upliftCount_L_times_n": 12,
+          "upliftPx_L_times_gap": 75,
+          "withinBudget": false,
+          "flatFinalMaxPx": 15,
+          "pointDiffVsFlat": 0,
+          "crossCheckVsAPIPx": 0
+        },
+        "4": {
+          "layers": 4,
+          "perLayerResidualPx": [
+            15,
+            15,
+            0,
+            0
+          ],
+          "finalMaxResidualPx": 15,
+          "overruleEventsTotal": 255,
+          "eventsPerSweepSteady": 4,
+          "victims": [
+            {
+              "name": "SkillC.attach",
+              "by": "SkillB.x",
+              "eventsPerSweep": 1,
+              "peakPixel": 10,
+              "totalEvents": 64
+            },
+            {
+              "name": "SkillD.attach",
+              "by": "SkillC.attach",
+              "eventsPerSweep": 3,
+              "peakPixel": 15,
+              "totalEvents": 191
+            }
+          ],
+          "allBidirectionalEventsTotal": 576,
+          "allEventsPerSweepSteady": 9,
+          "freshPerSweepSteady": 1,
+          "worsenPerSweepSteady": 3,
+          "upliftCount_L_times_n": 16,
+          "upliftPx_L_times_gap": 100,
+          "withinBudget": false,
+          "flatFinalMaxPx": 15,
+          "pointDiffVsFlat": 0,
+          "crossCheckVsAPIPx": 0
+        }
+      },
+      "compare2v3LayerDeltaPx": {
+        "layer1_high_deltaPx": 0,
+        "layer2_deltaPx": 15,
+        "layer3_new_residualPx": 0
+      }
+    },
+    "T4_hud_minimap": {
+      "title": "小地图（等式夹在 Ge/Le 之间，差 20px，等式在最低层）",
+      "vars": 5,
+      "runs": {
+        "2": {
+          "layers": 2,
+          "perLayerResidualPx": [
+            10,
+            0
+          ],
+          "finalMaxResidualPx": 10,
+          "overruleEventsTotal": 125,
+          "eventsPerSweepSteady": 2,
+          "victims": [
+            {
+              "name": "Width.match",
+              "by": "QuestTrack.maxW",
+              "eventsPerSweep": 2,
+              "peakPixel": 10,
+              "totalEvents": 125
+            }
+          ],
+          "allBidirectionalEventsTotal": 251,
+          "allEventsPerSweepSteady": 4,
+          "freshPerSweepSteady": 1,
+          "worsenPerSweepSteady": 1,
+          "upliftCount_L_times_n": 4,
+          "upliftPx_L_times_gap": 20,
+          "withinBudget": false,
+          "flatFinalMaxPx": 10,
+          "pointDiffVsFlat": 0,
+          "crossCheckVsAPIPx": 0
+        },
+        "3": {
+          "layers": 3,
+          "perLayerResidualPx": [
+            0,
+            10,
+            0
+          ],
+          "finalMaxResidualPx": 10,
+          "overruleEventsTotal": 125,
+          "eventsPerSweepSteady": 2,
+          "victims": [
+            {
+              "name": "Width.match",
+              "by": "QuestTrack.maxW",
+              "eventsPerSweep": 2,
+              "peakPixel": 10,
+              "totalEvents": 125
+            }
+          ],
+          "allBidirectionalEventsTotal": 251,
+          "allEventsPerSweepSteady": 4,
+          "freshPerSweepSteady": 1,
+          "worsenPerSweepSteady": 1,
+          "upliftCount_L_times_n": 6,
+          "upliftPx_L_times_gap": 30,
+          "withinBudget": false,
+          "flatFinalMaxPx": 10,
+          "pointDiffVsFlat": 0,
+          "crossCheckVsAPIPx": 0
+        },
+        "4": {
+          "layers": 4,
+          "perLayerResidualPx": [
+            0,
+            10,
+            0,
+            0
+          ],
+          "finalMaxResidualPx": 10,
+          "overruleEventsTotal": 125,
+          "eventsPerSweepSteady": 2,
+          "victims": [
+            {
+              "name": "Width.match",
+              "by": "QuestTrack.maxW",
+              "eventsPerSweep": 2,
+              "peakPixel": 10,
+              "totalEvents": 125
+            }
+          ],
+          "allBidirectionalEventsTotal": 251,
+          "allEventsPerSweepSteady": 4,
+          "freshPerSweepSteady": 1,
+          "worsenPerSweepSteady": 1,
+          "upliftCount_L_times_n": 8,
+          "upliftPx_L_times_gap": 40,
+          "withinBudget": false,
+          "flatFinalMaxPx": 10,
+          "pointDiffVsFlat": 0,
+          "crossCheckVsAPIPx": 0
+        }
+      },
+      "compare2v3LayerDeltaPx": {
+        "layer1_high_deltaPx": -10,
+        "layer2_deltaPx": 10,
+        "layer3_new_residualPx": 0
+      }
+    }
+  },
+  "twoPinDemo": [
+    {
+      "sweep": 0,
+      "afterHigh_v": 0,
+      "highResidual": 0,
+      "lowResidualAfterHigh": 10,
+      "afterLow_v": 10,
+      "lowResidual": 0,
+      "highResidualAfterLow": 10
+    },
+    {
+      "sweep": 1,
+      "afterHigh_v": 0,
+      "highResidual": 0,
+      "lowResidualAfterHigh": 10,
+      "afterLow_v": 10,
+      "lowResidual": 0,
+      "highResidualAfterLow": 10
+    },
+    {
+      "sweep": 2,
+      "afterHigh_v": 0,
+      "highResidual": 0,
+      "lowResidualAfterHigh": 10,
+      "afterLow_v": 10,
+      "lowResidual": 0,
+      "highResidualAfterLow": 10
+    },
+    {
+      "sweep": 3,
+      "afterHigh_v": 0,
+      "highResidual": 0,
+      "lowResidualAfterHigh": 10,
+      "afterLow_v": 10,
+      "lowResidual": 0,
+      "highResidualAfterLow": 10
+    },
+    {
+      "sweep": 4,
+      "afterHigh_v": 0,
+      "highResidual": 0,
+      "lowResidualAfterHigh": 10,
+      "afterLow_v": 10,
+      "lowResidual": 0,
+      "highResidualAfterLow": 10
+    },
+    {
+      "sweep": 5,
+      "afterHigh_v": 0,
+      "highResidual": 0,
+      "lowResidualAfterHigh": 10,
+      "afterLow_v": 10,
+      "lowResidual": 0,
+      "highResidualAfterLow": 10
+    }
+  ]
+}
