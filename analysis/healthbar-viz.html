@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>血条宽度映射：线性 vs 两段 · 可行锥 · 误差下界</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-1: #fcfcfb;
+  --page: #f9f9f7;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --series-1: #2a78d6;   /* 线性映射 / 下界蓝 */
+  --series-2: #eb6834;   /* 两段映射 橙 */
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --zone-dead: #d9d8d1;  /* 死区中性灰 */
+  --zone-pin: #bdbbb2;   /* 顶格区中性灰 */
+  --ring: rgba(11,11,11,0.10);
+  --good: #0ca30c;
+  --bad: #d03b3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-1: #1a1a19;
+    --page: #0d0d0d;
+    --text-primary: #f0efec;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --grid: #2c2c2a;
+    --axis: #383835;
+    --zone-dead: #34342f;
+    --zone-pin: #45453f;
+    --ring: rgba(255,255,255,0.10);
+    --good: #0ca30c;
+    --bad: #e66767;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-1: #1a1a19; --page: #0d0d0d;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #898781;
+  --series-1: #3987e5; --series-2: #d95926;
+  --grid: #2c2c2a; --axis: #383835;
+  --zone-dead: #34342f; --zone-pin: #45453f;
+  --ring: rgba(255,255,255,0.10);
+  --good: #0ca30c; --bad: #e66767;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--page); color: var(--text-primary);
+  font: 14px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.viz-root { max-width: 1080px; margin: 0 auto; padding: 28px 24px 48px; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+.sub { color: var(--text-secondary); margin: 0 0 20px; font-size: 13px; }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+.controls label { color: var(--text-secondary); font-size: 13px; margin-right: 4px; }
+.controls button {
+  font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px;
+  border: 1px solid var(--axis); background: var(--surface-1); color: var(--text-secondary);
+  cursor: pointer;
+}
+.controls button[aria-pressed="true"] {
+  border-color: var(--series-1); color: var(--text-primary); font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--series-1);
+}
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 880px) { .grid2 { grid-template-columns: 1fr; } }
+.card {
+  background: var(--surface-1); border: 1px solid var(--ring);
+  border-radius: 12px; padding: 16px 16px 10px;
+}
+.card h2 { font-size: 14px; margin: 0 0 2px; font-weight: 650; }
+.card .cap { color: var(--text-muted); font-size: 12px; margin: 0 0 8px; }
+svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); margin: 6px 2px 0; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.sw.zone { height: 12px; border-radius: 2px; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
+th, td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-muted); font-weight: 500; }
+.ok { color: var(--good); font-weight: 650; }
+.no { color: var(--bad); font-weight: 650; }
+.tip {
+  position: fixed; pointer-events: none; z-index: 10; display: none;
+  background: var(--surface-1); border: 1px solid var(--axis); border-radius: 8px;
+  padding: 7px 10px; font-size: 12px; color: var(--text-primary);
+  box-shadow: 0 4px 14px rgba(0,0,0,.18); max-width: 240px;
+}
+.tip b { font-variant-numeric: tabular-nums; }
+.axis-line { stroke: var(--axis); stroke-width: 1; }
+.grid-line { stroke: var(--grid); stroke-width: 1; }
+.tick-text { fill: var(--text-muted); font-size: 11px; }
+.axis-title { fill: var(--text-secondary); font-size: 11.5px; }
+.curve-linear { fill: none; stroke: var(--series-1); stroke-width: 2; }
+.curve-two { fill: none; stroke: var(--series-2); stroke-width: 2; }
+.step-linear { fill: none; stroke: var(--series-1); stroke-width: 1; opacity: .45; }
+.step-two { fill: none; stroke: var(--series-2); stroke-width: 1; opacity: .55; }
+.hover-dot { stroke: var(--surface-1); stroke-width: 1.5; }
+.foot { color: var(--text-muted); font-size: 12px; margin-top: 18px; }
+.foot code { color: var(--text-secondary); }
+.boundary-label { font-size: 10.5px; }
+</style>
+</head>
+<body>
+<div class="viz-root" data-palette="#2a78d6,#eb6834">
+  <h1>血条宽度该预留多少</h1>
+  <p class="sub">线性映射的死区/顶格区 · 两段缩放的可行锥 · 固定总宽下的误差正下界 e*=D−1（ε=10px，δ=1 单位）</p>
+
+  <div class="controls">
+    <label>选择参数组</label>
+    <div id="groupBtns" role="group" aria-label="参数组"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>① 映射曲线：线性 vs 两段（下界点）</h2>
+      <p class="cap">细线为逐整数四舍五入后的实际像素；灰带为量化死区与顶格区。悬停读数。</p>
+      <svg id="chartMap" viewBox="0 0 480 320" role="img" aria-label="线性与两段映射曲线"></svg>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--series-1)"></i>线性 f=s·v</span>
+        <span><i class="sw" style="background:var(--series-2)"></i>两段（k1=1, 拐点 x0=D）</span>
+        <span><i class="sw zone" style="background:var(--zone-dead)"></i>死区(显0px)</span>
+        <span><i class="sw zone" style="background:var(--zone-pin)"></i>顶格区(恒满宽)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>② 可行域是锥，不是点（x0, e0 平面）</h2>
+      <p class="cap">B1/B2/B3 三个半空间截出的梯形楔；ε=0 时塌缩为 V0 一点。当前组的锥以实际 ε=10 着色。</p>
+      <svg id="chartCone" viewBox="0 0 480 320" role="img" aria-label="两段缩放可行锥"></svg>
+      <div class="legend">
+        <span><i class="sw zone" style="background:var(--series-2);opacity:.55"></i>可行锥（本组 ε=10）</span>
+        <span><i class="sw" style="background:var(--series-1)"></i>B1 / B2 / B3 边界</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2>③ 误差正下界 e* = D − 1 与四组判定</h2>
+    <p class="cap">柱高为动态范围决定的不可压缩误差；虚线为预算 ε=10px，越线即两段法不可行。悬停看最小预留宽。</p>
+    <svg id="chartBound" viewBox="0 0 960 300" role="img" aria-label="误差下界四组对比"></svg>
+    <table id="dataTable" aria-label="四组数值表"></table>
+  </div>
+
+  <p class="foot">
+    数据由 <code>go run ./cmd/barscale</code> 生成，公式与判定见 <code>analysis/healthbar-width.md</code>。
+    预留宽度公式：<code>W_min = M / [δ(ε+1)]</code>；δ=1、ε=10 时 M=1000 → 91px，M=10000 → 909px。
+  </p>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+"use strict";
+const EPS = 10, DELTA = 1;
+const GROUPS = [
+  { id: "G1", name: "G1 W=200 M=1000",  W: 200, M: 1000,
+    linDead: 2,  linPin: 998,  twoPin: 998,  twoPinW: 3 },
+  { id: "G2", name: "G2 W=200 M=10000", W: 200, M: 10000,
+    linDead: 24, linPin: 9975, twoPin: 9967, twoPinW: 34 },
+  { id: "G3", name: "G3 W=320 M=10000", W: 320, M: 10000,
+    linDead: 15, linPin: 9985, twoPin: 9983, twoPinW: 18 },
+  { id: "G4", name: "G4 W=320 M=1000",  W: 320, M: 1000,
+    linDead: 1,  linPin: 999,  twoPin: 999,  twoPinW: 2 },
+].map(g => {
+  const s = g.W / g.M, D = g.M / g.W;
+  const k1 = 1, x0 = D, y0 = D, k2 = (g.W - y0) / (g.M - x0);
+  const eStar = D - 1;
+  return { ...g, s, D, k1, x0, y0, k2, eStar, feasible: eStar <= EPS,
+           wMin: g.M / (DELTA * (EPS + 1)) };
+});
+const css = n => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(n).trim();
+const tip = document.getElementById("tip");
+function showTip(html, x, y) { tip.innerHTML = html; tip.style.display = "block";
+  tip.style.left = Math.min(x + 14, innerWidth - 250) + "px"; tip.style.top = (y + 14) + "px"; }
+function hideTip() { tip.style.display = "none"; }
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function txt(svg, x, y, s, cls, anchor) {
+  const t = el("text", { x, y, class: cls || "tick-text",
+    "text-anchor": anchor || "middle" }, svg); t.textContent = s; return t;
+}
+
+/* ---------- 图① 映射曲线 ---------- */
+function drawMap(g) {
+  const svg = document.getElementById("chartMap"); svg.innerHTML = "";
+  const W = 480, H = 320, m = { l: 52, r: 16, t: 14, b: 44 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const X = v => m.l + v / g.M * iw;
+  const Y = p => m.t + ih - p / g.W * ih;
+  // 区域: 死区与顶格区(线性口径)
+  el("rect", { x: X(0), y: m.t, width: X(g.linDead) - X(0), height: ih,
+    fill: "var(--zone-dead)", opacity: .8 }, svg);
+  el("rect", { x: X(g.linPin), y: m.t, width: X(g.M) - X(g.linPin), height: ih,
+    fill: "var(--zone-pin)", opacity: .8 }, svg);
+  // 网格与轴
+  const xt = 5, yt = 4;
+  for (let i = 0; i <= xt; i++) { const v = g.M * i / xt;
+    el("line", { x1: X(v), y1: m.t, x2: X(v), y2: m.t + ih, class: "grid-line" }, svg);
+    txt(svg, X(v), m.t + ih + 16, v >= 1000 ? (v / 1000) + "k" : v);
+  }
+  for (let i = 0; i <= yt; i++) { const p = g.W * i / yt;
+    el("line", { x1: m.l, y1: Y(p), x2: m.l + iw, y2: Y(p), class: "grid-line" }, svg);
+    txt(svg, m.l - 8, Y(p) + 4, p, "tick-text", "end");
+  }
+  el("line", { x1: m.l, y1: m.t + ih, x2: m.l + iw, y2: m.t + ih, class: "axis-line" }, svg);
+  el("line", { x1: m.l, y1: m.t, x2: m.l, y2: m.t + ih, class: "axis-line" }, svg);
+  txt(svg, m.l + iw / 2, H - 8, "当前数值 v（上限 M=" + g.M + "）", "axis-title");
+  txt(svg, 14, m.t + ih / 2, "点亮像素 p（宽 W=" + g.W + "）", "axis-title")
+    .setAttribute("transform", `rotate(-90 14 ${m.t + ih / 2})`);
+  // 像素阶梯(抽样, M 大时按步长)
+  const step = Math.max(1, Math.floor(g.M / 400));
+  let dL = "", dT = "";
+  const fLin = v => g.s * v;
+  const fTwo = v => v <= g.x0 ? g.k1 * v : g.y0 + g.k2 * (v - g.x0);
+  for (let v = 0; v <= g.M; v += step) {
+    const pL = Math.round(fLin(v)), pT = Math.round(fTwo(v));
+    dL += (v === 0 ? "M" : "L") + X(v) + " " + Y(pL) + " ";
+    dT += (v === 0 ? "M" : "L") + X(v) + " " + Y(pT) + " ";
+  }
+  el("path", { d: dL, class: "step-linear" }, svg);
+  el("path", { d: dT, class: "step-two" }, svg);
+  // 连续曲线
+  el("line", { x1: X(0), y1: Y(0), x2: X(g.M), y2: Y(g.W), class: "curve-linear" }, svg);
+  const d2 = `M ${X(0)} ${Y(0)} L ${X(g.x0)} ${Y(g.y0)} L ${X(g.M)} ${Y(g.W)}`;
+  el("path", { d: d2, class: "curve-two" }, svg);
+  // 拐点
+  el("circle", { cx: X(g.x0), cy: Y(g.y0), r: 4, fill: "var(--series-2)", class: "hover-dot" }, svg);
+  txt(svg, X(g.x0) + 6, Y(g.y0) - 6, "拐点(" + g.x0.toFixed(g.D < 10 ? 2 : 1) + "," + g.y0.toFixed(1) + ")",
+    "boundary-label", "start").setAttribute("fill", "var(--series-2)");
+  // 悬停
+  const dotL = el("circle", { r: 4, fill: "var(--series-1)", class: "hover-dot" }, svg);
+  const dotT = el("circle", { r: 4, fill: "var(--series-2)", class: "hover-dot" }, svg);
+  const vLine = el("line", { y1: m.t, y2: m.t + ih, stroke: "var(--axis)", "stroke-dasharray": "3 3" }, svg);
+  [dotL, dotT, vLine].forEach(n => n.style.display = "none");
+  svg.addEventListener("mousemove", ev => {
+    const rect = svg.getBoundingClientRect();
+    const sx = (ev.clientX - rect.left) / rect.width * W;
+    if (sx < m.l || sx > m.l + iw) { hideTip(); [dotL, dotT, vLine].forEach(n => n.style.display = "none"); return; }
+    const v = Math.round((sx - m.l) / iw * g.M);
+    const pLc = fLin(v), pTc = fTwo(v);
+    dotL.setAttribute("cx", X(v)); dotL.setAttribute("cy", Y(pLc));
+    dotT.setAttribute("cx", X(v)); dotT.setAttribute("cy", Y(pTc));
+    vLine.setAttribute("x1", X(v)); vLine.setAttribute("x2", X(v));
+    [dotL, dotT, vLine].forEach(n => n.style.display = "");
+    showTip(`v=<b>${v}</b> / ${g.M}<br>线性: f=${pLc.toFixed(2)} → 显 <b>${Math.round(pLc)}</b>px<br>` +
+      `两段: f=${pTc.toFixed(2)} → 显 <b>${Math.round(pTc)}</b>px<br>偏差 e=${(pTc - pLc).toFixed(2)}px`,
+      ev.clientX, ev.clientY);
+  });
+  svg.addEventListener("mouseleave", () => { hideTip(); [dotL, dotT, vLine].forEach(n => n.style.display = "none"); });
+}
+
+/* ---------- 图② 可行锥 ---------- */
+function drawCone(g) {
+  const svg = document.getElementById("chartCone"); svg.innerHTML = "";
+  const W = 480, H = 320, m = { l: 52, r: 16, t: 16, b: 44 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const xMax = Math.min(g.M, Math.max(60, (EPS / (1 - g.s)) * 1.7)); // 聚焦可行区
+  const eMax = 52; // 覆盖最大下界 e*=49, 使下界点画在真实位置
+  const X = x => m.l + x / xMax * iw;
+  const Y = e => m.t + ih - e / eMax * ih;
+  for (let i = 0; i <= 5; i++) { const x = xMax * i / 5;
+    el("line", { x1: X(x), y1: m.t, x2: X(x), y2: m.t + ih, class: "grid-line" }, svg);
+    txt(svg, X(x), m.t + ih + 16, x.toFixed(0)); }
+  for (let e = 0; e <= 50; e += 10) {
+    el("line", { x1: m.l, y1: Y(e), x2: m.l + iw, y2: Y(e), class: "grid-line" }, svg);
+    txt(svg, m.l - 8, Y(e) + 4, e, "tick-text", "end"); }
+  el("line", { x1: m.l, y1: m.t + ih, x2: m.l + iw, y2: m.t + ih, class: "axis-line" }, svg);
+  el("line", { x1: m.l, y1: m.t, x2: m.l, y2: m.t + ih, class: "axis-line" }, svg);
+  txt(svg, m.l + iw / 2, H - 8, "拐点横坐标 x0（数值单位，聚焦显示）", "axis-title");
+  txt(svg, 14, m.t + ih / 2, "拐点误差 e0（px）", "axis-title")
+    .setAttribute("transform", `rotate(-90 14 ${m.t + ih / 2})`);
+  // 锥顶点 V0 V1 V2 (x*=eps/(1-s)); B3 在视窗内几乎贴 e=0, 外推画出
+  const xStar = EPS / (1 - g.s);
+  const inView = xStar <= xMax;
+  const pts = inView
+    ? [[0, 0], [0, EPS], [xStar, EPS]]
+    : [[0, 0], [0, EPS], [xMax, (1 - g.s) * xMax]];
+  const poly = pts.map(p => X(p[0]) + "," + Y(p[1])).join(" ");
+  el("polygon", { points: poly, fill: "var(--series-2)", opacity: .22 }, svg);
+  // B1 上升边界 e0=x(1/s 在 delta=1 时为 1)
+  const b1x = Math.min(xMax, eMax / (1 - g.s));
+  el("line", { x1: X(0), y1: Y(0), x2: X(b1x), y2: Y((1 - g.s) * b1x),
+    stroke: "var(--series-1)", "stroke-width": 2 }, svg);
+  txt(svg, X(b1x) - 4, Y((1 - g.s) * b1x) - 5, "B1 可读 k1≥1", "boundary-label", "end")
+    .setAttribute("fill", "var(--series-1)");
+  // B2 水平 e0=eps
+  el("line", { x1: X(0), y1: Y(EPS), x2: X(xMax), y2: Y(EPS),
+    stroke: "var(--series-1)", "stroke-width": 2, "stroke-dasharray": "5 4" }, svg);
+  txt(svg, X(xMax) - 4, Y(EPS) - 5, "B2 预算 e0≤ε=10", "boundary-label", "end")
+    .setAttribute("fill", "var(--series-1)");
+  // B3: e0=s(M-x0), 在 x0<=xMax 处的值远高于本视窗(eMax=52), 不画段, 仅标注其在窗外
+  const b3atEdge = g.s * (g.M - xMax);
+  txt(svg, X(xMax) - 4, m.t + 12,
+    "B3 边界 e0=s(M−x0) 在此视窗上方（x0≤" + xMax.toFixed(0) + " 时 e0≥" + b3atEdge.toFixed(0) + "px）",
+    "boundary-label", "end").setAttribute("fill", "var(--series-1)");
+  // 顶点
+  pts.forEach(p => {
+    el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 3.5, fill: "var(--text-secondary)" }, svg);
+  });
+  txt(svg, X(0) + 6, Y(0) + 14, "V0(0,0) 锥尖=线性映射", "boundary-label", "start")
+    .setAttribute("fill", "var(--text-secondary)");
+  if (inView) txt(svg, X(xStar) - 4, Y(EPS) + 16,
+    "V2(" + xStar.toFixed(1) + ",10)", "boundary-label", "end").setAttribute("fill", "var(--text-secondary)");
+  // 下界点 (D, e*): 全在视窗内, 按真实坐标绘制
+  const pe = [g.D, g.eStar];
+  el("circle", { cx: X(pe[0]), cy: Y(pe[1]), r: 4.5, fill: g.feasible ? "var(--good)" : "var(--bad)",
+    class: "hover-dot" }, svg);
+  const status = g.feasible ? "锥内可行" : "锥外：e*=" + g.eStar.toFixed(2) + ">ε";
+  txt(svg, X(pe[0]) + 7, Y(pe[1]) + 4, "下界点(" + g.D.toFixed(2) + "," + g.eStar.toFixed(2) + ") " + status,
+    "boundary-label", "start").setAttribute("fill", g.feasible ? "var(--good)" : "var(--bad)");
+}
+
+/* ---------- 图③ 下界柱状 ---------- */
+function drawBound() {
+  const svg = document.getElementById("chartBound"); svg.innerHTML = "";
+  const W = 960, H = 300, m = { l: 56, r: 20, t: 18, b: 46 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const eMax = 52;
+  const Y = e => m.t + ih - e / eMax * ih;
+  const bw = iw / GROUPS.length * .56;
+  for (let i = 0; i <= 5; i++) { const e = eMax * i / 5;
+    el("line", { x1: m.l, y1: Y(e), x2: m.l + iw, y2: Y(e), class: "grid-line" }, svg);
+    txt(svg, m.l - 8, Y(e) + 4, e.toFixed(0), "tick-text", "end"); }
+  el("line", { x1: m.l, y1: m.t + ih, x2: m.l + iw, y2: m.t + ih, class: "axis-line" }, svg);
+  // 预算线
+  el("line", { x1: m.l, y1: Y(EPS), x2: m.l + iw, y2: Y(EPS),
+    stroke: "var(--bad)", "stroke-width": 1.8, "stroke-dasharray": "6 4" }, svg);
+  txt(svg, m.l + iw - 6, Y(EPS) - 6, "误差预算 ε=10px", "boundary-label", "end")
+    .setAttribute("fill", "var(--bad)");
+  txt(svg, 16, m.t + ih / 2, "最大误差（px）", "axis-title")
+    .setAttribute("transform", `rotate(-90 16 ${m.t + ih / 2})`);
+  GROUPS.forEach((g, i) => {
+    const cx = m.l + iw * (i + .5) / GROUPS.length;
+    const h = (Y(0) - Y(g.eStar));
+    const r = el("rect", {
+      x: cx - bw / 2, y: Y(g.eStar), width: bw, height: h, rx: 4,
+      fill: g.feasible ? "var(--series-1)" : "var(--series-2)",
+      opacity: .92
+    }, svg);
+    r.addEventListener("mousemove", ev => showTip(
+      `<b>${g.name}</b><br>D=${g.D.toFixed(3)}，e*=D−1=<b>${g.eStar.toFixed(2)}px</b><br>` +
+      (g.feasible ? "ε=10 余量 " + (EPS - g.eStar).toFixed(2) + "px，两段可行" : "超预算 " + (g.eStar - EPS).toFixed(2) + "px，两段不可行") +
+      `<br>最小预留宽 W≥<b>${g.wMin.toFixed(1)}px</b>`, ev.clientX, ev.clientY));
+    r.addEventListener("mouseleave", hideTip);
+    txt(svg, cx, Y(g.eStar) - 7, g.eStar.toFixed(2), "tick-text");
+    txt(svg, cx, m.t + ih + 18, g.id + "  D=" + g.D.toFixed(2), "axis-title");
+    txt(svg, cx, m.t + ih + 34,
+      g.feasible ? "可行" : "不可行", "boundary-label")
+      .setAttribute("fill", g.feasible ? "var(--good)" : "var(--bad)");
+  });
+}
+
+/* ---------- 表格与控件 ---------- */
+function drawTable() {
+  const t = document.getElementById("dataTable");
+  t.innerHTML = "<thead><tr><th>组 (W/M)</th><th>D=M/W</th><th>s=W/M</th><th>线性死区</th>" +
+    "<th>线性顶格区</th><th>e*=D−1 (px)</th><th>ε=10 判定</th><th>W_min (px)</th></tr></thead><";
+  GROUPS.forEach(g => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${g.id} ${g.W}/${g.M}</td><td>${g.D.toFixed(3)}</td><td>${g.s.toFixed(4)}</td>` +
+      `<td>0..${g.linDead}（${g.linDead + 1} 单位）</td><td>${g.linPin}..${g.M}（${g.M - g.linPin + 1} 单位）</td>` +
+      `<td>${g.eStar.toFixed(2)}</td><td class="${g.feasible ? "ok" : "no"}">${g.feasible ? "可行" : "不可行"}</td>` +
+      `<td>${g.wMin.toFixed(1)}</td>`;
+    t.appendChild(tr);
+  });
+  t.innerHTML += "</tbody>";
+}
+let current = GROUPS[0];
+const btnBox = document.getElementById("groupBtns");
+GROUPS.forEach((g, i) => {
+  const b = document.createElement("button");
+  b.textContent = g.name; b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+  b.addEventListener("click", () => {
+    current = g;
+    [...btnBox.children].forEach((c, j) => c.setAttribute("aria-pressed", j === i ? "true" : "false"));
+    drawMap(g); drawCone(g);
+  });
+  btnBox.appendChild(b);
+});
+drawMap(current); drawCone(current); drawBound(); drawTable();
+</script>
+</body>
+</html>
