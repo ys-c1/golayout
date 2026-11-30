@@ -1,0 +1,60 @@
+{
+  "font_size": 59.8,
+  "cell_dev": 36,
+  "box": 63,
+  "rho": 1e-05,
+  "rows": [
+    {
+      "cap": 1000,
+      "places": 1,
+      "text": "1000.0",
+      "chars": 6,
+      "model_width": 54,
+      "measured_width": 54.0,
+      "model_minus_measured": 0.0,
+      "box": 63,
+      "fits": true,
+      "over_by": 0,
+      "file": "G_1000_1.png"
+    },
+    {
+      "cap": 1000,
+      "places": 2,
+      "text": "1000.00",
+      "chars": 7,
+      "model_width": 63,
+      "measured_width": 63.0,
+      "model_minus_measured": 0.0,
+      "box": 63,
+      "fits": true,
+      "over_by": 0,
+      "file": "G_1000_2.png"
+    },
+    {
+      "cap": 10000,
+      "places": 1,
+      "text": "10000.0",
+      "chars": 7,
+      "model_width": 63,
+      "measured_width": 63.0,
+      "model_minus_measured": 0.0,
+      "box": 63,
+      "fits": true,
+      "over_by": 0,
+      "file": "G_10000_1.png"
+    },
+    {
+      "cap": 10000,
+      "places": 2,
+      "text": "10000.00",
+      "chars": 8,
+      "model_width": 72,
+      "measured_width": 72.0,
+      "model_minus_measured": 0.0,
+      "box": 63,
+      "fits": false,
+      "over_by": 9,
+      "file": "G_10000_2.png"
+    }
+  ]
+}
