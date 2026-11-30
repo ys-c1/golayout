@@ -1,0 +1,56 @@
+[
+  {
+    "level": 4,
+    "name": "四级暴击",
+    "events": [
+      {
+        "id": "L4-E1",
+        "hits": [
+          {"value": 600, "marker": 4},
+          {"value": 300, "marker": 4}
+        ],
+        "observedMarkers": [4],
+        "observedValue": 900
+      },
+      {
+        "id": "L4-E2",
+        "hits": [
+          {"value": 400, "marker": 1},
+          {"value": 450, "marker": 2},
+          {"value": 500, "marker": 3},
+          {"value": 650, "marker": 4}
+        ],
+        "observedMarkers": [1],
+        "observedValue": 2000
+      },
+      {
+        "id": "L4-E3",
+        "hits": [
+          {"value": 250, "marker": 4},
+          {"value": 350, "marker": 3}
+        ],
+        "observedMarkers": [4],
+        "observedValue": 600
+      },
+      {
+        "id": "L4-E4",
+        "hits": [
+          {"value": 800, "marker": 4},
+          {"value": 400, "marker": 4}
+        ],
+        "observedMarkers": [4],
+        "observedValue": 1200
+      },
+      {
+        "id": "L4-E5",
+        "hits": [
+          {"value": 120, "marker": 0},
+          {"value": 280, "marker": 1},
+          {"value": 360, "marker": 4}
+        ],
+        "observedMarkers": [],
+        "observedValue": 760
+      }
+    ]
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "level": 3,
+    "name": "三级暴击",
+    "events": [
+      {
+        "id": "L3-E1",
+        "hits": [
+          {"value": 400, "marker": 3},
+          {"value": 200, "marker": 3}
+        ],
+        "observedMarkers": [3],
+        "observedValue": 600
+      },
+      {
+        "id": "L3-E2",
+        "hits": [
+          {"value": 300, "marker": 1},
+          {"value": 350, "marker": 2},
+          {"value": 450, "marker": 3}
+        ],
+        "observedMarkers": [1],
+        "observedValue": 1100
+      },
+      {
+        "id": "L3-E3",
+        "hits": [
+          {"value": 180, "marker": 3},
+          {"value": 220, "marker": 2}
+        ],
+        "observedMarkers": [3],
+        "observedValue": 400
+      },
+      {
+        "id": "L3-E4",
+        "hits": [
+          {"value": 260, "marker": 3},
+          {"value": 140, "marker": 3}
+        ],
+        "observedMarkers": [3],
+        "observedValue": 400
+      },
+      {
+        "id": "L3-E5",
+        "hits": [
+          {"value": 100, "marker": 0},
+          {"value": 200, "marker": 2},
+          {"value": 300, "marker": 3}
+        ],
+        "observedMarkers": [],
+        "observedValue": 600
+      }
+    ]
+  }
+]

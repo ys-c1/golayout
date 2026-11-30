@@ -1,0 +1,55 @@
+[
+  {
+    "level": 2,
+    "name": "二级暴击",
+    "events": [
+      {
+        "id": "L2-E1",
+        "hits": [
+          {"value": 300, "marker": 2},
+          {"value": 150, "marker": 2}
+        ],
+        "observedMarkers": [2],
+        "observedValue": 450
+      },
+      {
+        "id": "L2-E2",
+        "hits": [
+          {"value": 200, "marker": 1},
+          {"value": 240, "marker": 2},
+          {"value": 160, "marker": 2}
+        ],
+        "observedMarkers": [1],
+        "observedValue": 600
+      },
+      {
+        "id": "L2-E3",
+        "hits": [
+          {"value": 120, "marker": 2},
+          {"value": 130, "marker": 1}
+        ],
+        "observedMarkers": [2],
+        "observedValue": 250
+      },
+      {
+        "id": "L2-E4",
+        "hits": [
+          {"value": 90, "marker": 0},
+          {"value": 110, "marker": 2}
+        ],
+        "observedMarkers": [],
+        "observedValue": 200
+      },
+      {
+        "id": "L2-E5",
+        "hits": [
+          {"value": 500, "marker": 2},
+          {"value": 250, "marker": 2},
+          {"value": 150, "marker": 1}
+        ],
+        "observedMarkers": [2],
+        "observedValue": 900
+      }
+    ]
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "level": 1,
+    "name": "一级暴击",
+    "events": [
+      {
+        "id": "L1-E1",
+        "hits": [
+          {"value": 120, "marker": 1},
+          {"value": 80, "marker": 1}
+        ],
+        "observedMarkers": [1],
+        "observedValue": 200
+      },
+      {
+        "id": "L1-E2",
+        "hits": [
+          {"value": 100, "marker": 1},
+          {"value": 50, "marker": 0}
+        ],
+        "observedMarkers": [1],
+        "observedValue": 150
+      },
+      {
+        "id": "L1-E3",
+        "hits": [
+          {"value": 60, "marker": 0},
+          {"value": 90, "marker": 1},
+          {"value": 70, "marker": 1}
+        ],
+        "observedMarkers": [],
+        "observedValue": 220
+      },
+      {
+        "id": "L1-E4",
+        "hits": [
+          {"value": 200, "marker": 1}
+        ],
+        "observedMarkers": [1],
+        "observedValue": 200
+      },
+      {
+        "id": "L1-E5",
+        "hits": [
+          {"value": 40, "marker": 0},
+          {"value": 60, "marker": 1}
+        ],
+        "observedMarkers": [],
+        "observedValue": 100
+      }
+    ]
+  }
+]
