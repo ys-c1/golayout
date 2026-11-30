@@ -1,0 +1,804 @@
+[
+  {
+    "group": "G1",
+    "elems": 6,
+    "residual": 0,
+    "visual": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "create": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "create_pairs": 0,
+    "no_decl_pairs": 1,
+    "declare_boundary_ge2_pairs": 0,
+    "declare_boundary_gt2_pairs": 1,
+    "declare_cross_rowcol_pairs": 0,
+    "declare_multirow_pairs": 0,
+    "cross_rowcol_set": [
+      "A"
+    ],
+    "cross_boundary_set": [
+      "A"
+    ],
+    "multirow_set": [
+      "A"
+    ],
+    "minimal_declarations": [
+      [
+        "A"
+      ]
+    ],
+    "necessity": {
+      "A": 1
+    }
+  },
+  {
+    "group": "G2",
+    "elems": 11,
+    "residual": 0,
+    "visual": [
+      "P",
+      "Q",
+      "R",
+      "T",
+      "A",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J"
+    ],
+    "create": [
+      "P",
+      "Q",
+      "R",
+      "T",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "A"
+    ],
+    "create_pairs": 6,
+    "create_pair_list": [
+      {
+        "read_first": "E",
+        "visual_first": "A",
+        "read_pos": [
+          5,
+          11
+        ],
+        "visual_pos": [
+          6,
+          5
+        ],
+        "rank_distance": 1
+      },
+      {
+        "read_first": "F",
+        "visual_first": "A",
+        "read_pos": [
+          6,
+          11
+        ],
+        "visual_pos": [
+          7,
+          5
+        ],
+        "rank_distance": 2
+      },
+      {
+        "read_first": "G",
+        "visual_first": "A",
+        "read_pos": [
+          7,
+          11
+        ],
+        "visual_pos": [
+          8,
+          5
+        ],
+        "rank_distance": 3
+      },
+      {
+        "read_first": "H",
+        "visual_first": "A",
+        "read_pos": [
+          8,
+          11
+        ],
+        "visual_pos": [
+          9,
+          5
+        ],
+        "rank_distance": 4
+      },
+      {
+        "read_first": "I",
+        "visual_first": "A",
+        "read_pos": [
+          9,
+          11
+        ],
+        "visual_pos": [
+          10,
+          5
+        ],
+        "rank_distance": 5
+      },
+      {
+        "read_first": "J",
+        "visual_first": "A",
+        "read_pos": [
+          10,
+          11
+        ],
+        "visual_pos": [
+          11,
+          5
+        ],
+        "rank_distance": 6
+      }
+    ],
+    "no_decl_pairs": 2,
+    "declare_boundary_ge2_pairs": 0,
+    "declare_boundary_gt2_pairs": 2,
+    "declare_cross_rowcol_pairs": 0,
+    "declare_multirow_pairs": 0,
+    "cross_rowcol_set": [
+      "A"
+    ],
+    "cross_boundary_set": [
+      "A"
+    ],
+    "multirow_set": [
+      "A"
+    ],
+    "minimal_declarations": [
+      [
+        "A"
+      ]
+    ],
+    "necessity": {
+      "A": 2
+    }
+  },
+  {
+    "group": "G3",
+    "elems": 12,
+    "residual": 0,
+    "visual": [
+      "A",
+      "P",
+      "Q",
+      "R",
+      "T",
+      "B",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y",
+      "Z"
+    ],
+    "create": [
+      "P",
+      "Q",
+      "R",
+      "T",
+      "W",
+      "X",
+      "Y",
+      "Z",
+      "A",
+      "B",
+      "U",
+      "V"
+    ],
+    "create_pairs": 20,
+    "create_pair_list": [
+      {
+        "read_first": "P",
+        "visual_first": "A",
+        "read_pos": [
+          1,
+          9
+        ],
+        "visual_pos": [
+          2,
+          1
+        ],
+        "rank_distance": 1
+      },
+      {
+        "read_first": "Q",
+        "visual_first": "A",
+        "read_pos": [
+          2,
+          9
+        ],
+        "visual_pos": [
+          3,
+          1
+        ],
+        "rank_distance": 2
+      },
+      {
+        "read_first": "R",
+        "visual_first": "A",
+        "read_pos": [
+          3,
+          9
+        ],
+        "visual_pos": [
+          4,
+          1
+        ],
+        "rank_distance": 3
+      },
+      {
+        "read_first": "T",
+        "visual_first": "A",
+        "read_pos": [
+          4,
+          9
+        ],
+        "visual_pos": [
+          5,
+          1
+        ],
+        "rank_distance": 4
+      },
+      {
+        "read_first": "W",
+        "visual_first": "A",
+        "read_pos": [
+          5,
+          9
+        ],
+        "visual_pos": [
+          9,
+          1
+        ],
+        "rank_distance": 8
+      },
+      {
+        "read_first": "W",
+        "visual_first": "B",
+        "read_pos": [
+          5,
+          10
+        ],
+        "visual_pos": [
+          9,
+          6
+        ],
+        "rank_distance": 3
+      },
+      {
+        "read_first": "W",
+        "visual_first": "U",
+        "read_pos": [
+          5,
+          11
+        ],
+        "visual_pos": [
+          9,
+          7
+        ],
+        "rank_distance": 2
+      },
+      {
+        "read_first": "W",
+        "visual_first": "V",
+        "read_pos": [
+          5,
+          12
+        ],
+        "visual_pos": [
+          9,
+          8
+        ],
+        "rank_distance": 1
+      },
+      {
+        "read_first": "X",
+        "visual_first": "A",
+        "read_pos": [
+          6,
+          9
+        ],
+        "visual_pos": [
+          10,
+          1
+        ],
+        "rank_distance": 9
+      },
+      {
+        "read_first": "X",
+        "visual_first": "B",
+        "read_pos": [
+          6,
+          10
+        ],
+        "visual_pos": [
+          10,
+          6
+        ],
+        "rank_distance": 4
+      },
+      {
+        "read_first": "X",
+        "visual_first": "U",
+        "read_pos": [
+          6,
+          11
+        ],
+        "visual_pos": [
+          10,
+          7
+        ],
+        "rank_distance": 3
+      },
+      {
+        "read_first": "X",
+        "visual_first": "V",
+        "read_pos": [
+          6,
+          12
+        ],
+        "visual_pos": [
+          10,
+          8
+        ],
+        "rank_distance": 2
+      },
+      {
+        "read_first": "Y",
+        "visual_first": "A",
+        "read_pos": [
+          7,
+          9
+        ],
+        "visual_pos": [
+          11,
+          1
+        ],
+        "rank_distance": 10
+      },
+      {
+        "read_first": "Y",
+        "visual_first": "B",
+        "read_pos": [
+          7,
+          10
+        ],
+        "visual_pos": [
+          11,
+          6
+        ],
+        "rank_distance": 5
+      },
+      {
+        "read_first": "Y",
+        "visual_first": "U",
+        "read_pos": [
+          7,
+          11
+        ],
+        "visual_pos": [
+          11,
+          7
+        ],
+        "rank_distance": 4
+      },
+      {
+        "read_first": "Y",
+        "visual_first": "V",
+        "read_pos": [
+          7,
+          12
+        ],
+        "visual_pos": [
+          11,
+          8
+        ],
+        "rank_distance": 3
+      },
+      {
+        "read_first": "Z",
+        "visual_first": "A",
+        "read_pos": [
+          8,
+          9
+        ],
+        "visual_pos": [
+          12,
+          1
+        ],
+        "rank_distance": 11
+      },
+      {
+        "read_first": "Z",
+        "visual_first": "B",
+        "read_pos": [
+          8,
+          10
+        ],
+        "visual_pos": [
+          12,
+          6
+        ],
+        "rank_distance": 6
+      },
+      {
+        "read_first": "Z",
+        "visual_first": "U",
+        "read_pos": [
+          8,
+          11
+        ],
+        "visual_pos": [
+          12,
+          7
+        ],
+        "rank_distance": 5
+      },
+      {
+        "read_first": "Z",
+        "visual_first": "V",
+        "read_pos": [
+          8,
+          12
+        ],
+        "visual_pos": [
+          12,
+          8
+        ],
+        "rank_distance": 4
+      }
+    ],
+    "no_decl_pairs": 3,
+    "declare_boundary_ge2_pairs": 0,
+    "declare_boundary_gt2_pairs": 2,
+    "declare_cross_rowcol_pairs": 0,
+    "declare_multirow_pairs": 0,
+    "cross_rowcol_set": [
+      "A",
+      "B"
+    ],
+    "cross_boundary_set": [
+      "A",
+      "B"
+    ],
+    "multirow_set": [
+      "A",
+      "B"
+    ],
+    "minimal_declarations": [
+      [
+        "A",
+        "B"
+      ]
+    ],
+    "necessity": {
+      "A": 2,
+      "B": 1
+    }
+  },
+  {
+    "group": "G4",
+    "elems": 14,
+    "residual": 0,
+    "visual": [
+      "A",
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "B",
+      "S7",
+      "S8",
+      "S9",
+      "S10",
+      "S11",
+      "S12"
+    ],
+    "create": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S7",
+      "S8",
+      "S9",
+      "S10",
+      "S11",
+      "S12",
+      "A",
+      "B"
+    ],
+    "create_pairs": 18,
+    "create_pair_list": [
+      {
+        "read_first": "S1",
+        "visual_first": "A",
+        "read_pos": [
+          1,
+          13
+        ],
+        "visual_pos": [
+          2,
+          1
+        ],
+        "rank_distance": 1
+      },
+      {
+        "read_first": "S2",
+        "visual_first": "A",
+        "read_pos": [
+          2,
+          13
+        ],
+        "visual_pos": [
+          3,
+          1
+        ],
+        "rank_distance": 2
+      },
+      {
+        "read_first": "S3",
+        "visual_first": "A",
+        "read_pos": [
+          3,
+          13
+        ],
+        "visual_pos": [
+          4,
+          1
+        ],
+        "rank_distance": 3
+      },
+      {
+        "read_first": "S4",
+        "visual_first": "A",
+        "read_pos": [
+          4,
+          13
+        ],
+        "visual_pos": [
+          5,
+          1
+        ],
+        "rank_distance": 4
+      },
+      {
+        "read_first": "S5",
+        "visual_first": "A",
+        "read_pos": [
+          5,
+          13
+        ],
+        "visual_pos": [
+          6,
+          1
+        ],
+        "rank_distance": 5
+      },
+      {
+        "read_first": "S6",
+        "visual_first": "A",
+        "read_pos": [
+          6,
+          13
+        ],
+        "visual_pos": [
+          7,
+          1
+        ],
+        "rank_distance": 6
+      },
+      {
+        "read_first": "S7",
+        "visual_first": "A",
+        "read_pos": [
+          7,
+          13
+        ],
+        "visual_pos": [
+          9,
+          1
+        ],
+        "rank_distance": 8
+      },
+      {
+        "read_first": "S7",
+        "visual_first": "B",
+        "read_pos": [
+          7,
+          14
+        ],
+        "visual_pos": [
+          9,
+          8
+        ],
+        "rank_distance": 1
+      },
+      {
+        "read_first": "S8",
+        "visual_first": "A",
+        "read_pos": [
+          8,
+          13
+        ],
+        "visual_pos": [
+          10,
+          1
+        ],
+        "rank_distance": 9
+      },
+      {
+        "read_first": "S8",
+        "visual_first": "B",
+        "read_pos": [
+          8,
+          14
+        ],
+        "visual_pos": [
+          10,
+          8
+        ],
+        "rank_distance": 2
+      },
+      {
+        "read_first": "S9",
+        "visual_first": "A",
+        "read_pos": [
+          9,
+          13
+        ],
+        "visual_pos": [
+          11,
+          1
+        ],
+        "rank_distance": 10
+      },
+      {
+        "read_first": "S9",
+        "visual_first": "B",
+        "read_pos": [
+          9,
+          14
+        ],
+        "visual_pos": [
+          11,
+          8
+        ],
+        "rank_distance": 3
+      },
+      {
+        "read_first": "S10",
+        "visual_first": "A",
+        "read_pos": [
+          10,
+          13
+        ],
+        "visual_pos": [
+          12,
+          1
+        ],
+        "rank_distance": 11
+      },
+      {
+        "read_first": "S10",
+        "visual_first": "B",
+        "read_pos": [
+          10,
+          14
+        ],
+        "visual_pos": [
+          12,
+          8
+        ],
+        "rank_distance": 4
+      },
+      {
+        "read_first": "S11",
+        "visual_first": "A",
+        "read_pos": [
+          11,
+          13
+        ],
+        "visual_pos": [
+          13,
+          1
+        ],
+        "rank_distance": 12
+      },
+      {
+        "read_first": "S11",
+        "visual_first": "B",
+        "read_pos": [
+          11,
+          14
+        ],
+        "visual_pos": [
+          13,
+          8
+        ],
+        "rank_distance": 5
+      },
+      {
+        "read_first": "S12",
+        "visual_first": "A",
+        "read_pos": [
+          12,
+          13
+        ],
+        "visual_pos": [
+          14,
+          1
+        ],
+        "rank_distance": 13
+      },
+      {
+        "read_first": "S12",
+        "visual_first": "B",
+        "read_pos": [
+          12,
+          14
+        ],
+        "visual_pos": [
+          14,
+          8
+        ],
+        "rank_distance": 6
+      }
+    ],
+    "no_decl_pairs": 3,
+    "declare_boundary_ge2_pairs": 0,
+    "declare_boundary_gt2_pairs": 0,
+    "declare_cross_rowcol_pairs": 0,
+    "declare_multirow_pairs": 0,
+    "cross_rowcol_set": [
+      "A",
+      "B"
+    ],
+    "cross_boundary_set": [
+      "A",
+      "B"
+    ],
+    "multirow_set": [
+      "A",
+      "B"
+    ],
+    "minimal_declarations": [
+      [
+        "A",
+        "B"
+      ]
+    ],
+    "necessity": {
+      "A": 1,
+      "B": 2
+    }
+  }
+]
