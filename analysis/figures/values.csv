@@ -1,0 +1,5 @@
+v_px_s,T_ms,f_Hz,lag_px,lag_cells,over_one_cell,overshoot_px_vs_1cell
+120.0,16.0,62.5,1.92,0.096,False,0.0
+120.0,33.0,30.3,3.96,0.198,False,0.0
+400.0,16.0,62.5,6.4,0.32,False,0.0
+400.0,33.0,30.3,13.2,0.66,False,0.0
