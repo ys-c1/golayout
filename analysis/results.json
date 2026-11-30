@@ -1,0 +1,85 @@
+{
+  "kappa": 0.7028,
+  "s_half_side": 0.7028,
+  "b_long_half": 1.0,
+  "weights": [
+    0.9030115338921836,
+    0.03232948870260547,
+    0.03232948870260547,
+    0.03232948870260547
+  ],
+  "n_mc": 200000,
+  "sweep_step_deg": 0.001,
+  "groups": [
+    {
+      "weight": 0.9030115338921836,
+      "aspect_ratio": 0.993,
+      "half_width_a": 0.993,
+      "q_s_over_a": 0.707754279959718,
+      "analytic_fraction_pct": 5.446737618277867,
+      "mc_fraction_pct": 5.5075,
+      "mc_ci95_pct": 0.09998088947168855,
+      "theta_c_deg": 42.54896807177496,
+      "theta_c2_deg": 47.45103192822504,
+      "interval_width_deg": 4.90206385645008,
+      "empirical_lo_deg": 42.549,
+      "empirical_hi_deg": 47.451,
+      "empirical_width_deg": 4.902000000000001,
+      "boundary_deviation_deg": 3.192822504161086e-05
+    },
+    {
+      "weight": 0.03232948870260547,
+      "aspect_ratio": 0.9915,
+      "half_width_a": 0.9915,
+      "q_s_over_a": 0.7088250126071608,
+      "analytic_fraction_pct": 8.867152876872481,
+      "mc_fraction_pct": 8.8695,
+      "mc_ci95_pct": 0.12460128440332388,
+      "theta_c_deg": 41.009781205407386,
+      "theta_c2_deg": 48.990218794592614,
+      "interval_width_deg": 7.980437589185232,
+      "empirical_lo_deg": 41.01,
+      "empirical_hi_deg": 48.99000000000001,
+      "empirical_width_deg": 7.980000000000011,
+      "boundary_deviation_deg": 0.00021879459261242573
+    },
+    {
+      "weight": 0.03232948870260547,
+      "aspect_ratio": 0.99,
+      "half_width_a": 0.99,
+      "q_s_over_a": 0.7098989898989899,
+      "analytic_fraction_pct": 11.296482348329759,
+      "mc_fraction_pct": 11.352500000000001,
+      "mc_ci95_pct": 0.13903369823877232,
+      "theta_c_deg": 39.916582943251605,
+      "theta_c2_deg": 50.083417056748395,
+      "interval_width_deg": 10.166834113496783,
+      "empirical_lo_deg": 39.91700000000001,
+      "empirical_hi_deg": 50.083000000000006,
+      "empirical_width_deg": 10.165999999999997,
+      "boundary_deviation_deg": 0.00041705674840386564
+    },
+    {
+      "weight": 0.03232948870260547,
+      "aspect_ratio": 0.9885,
+      "half_width_a": 0.9885,
+      "q_s_over_a": 0.7109762266059686,
+      "analytic_fraction_pct": 13.289820180774598,
+      "mc_fraction_pct": 13.2885,
+      "mc_ci95_pct": 0.14877069895292555,
+      "theta_c_deg": 39.01958091865143,
+      "theta_c2_deg": 50.98041908134857,
+      "interval_width_deg": 11.960838162697137,
+      "empirical_lo_deg": 39.02,
+      "empirical_hi_deg": 50.980000000000004,
+      "empirical_width_deg": 11.96,
+      "boundary_deviation_deg": 0.0004190813485749345
+    }
+  ],
+  "pooled_analytic_pct": 6.0,
+  "pooled_mc_pct": 6.056713354079862,
+  "scale_check_pooled_pct": {
+    "3.0": 6.153483509372149,
+    "0.5": 5.988722652057989
+  }
+}
