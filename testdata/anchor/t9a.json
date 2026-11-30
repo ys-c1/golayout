@@ -1,0 +1,88 @@
+{
+  "id": "T9-A",
+  "label": "九元素稀疏",
+  "container": { "W": 1920, "H": 1080, "gx": 24, "gy": 24 },
+  "elements": [
+    {
+      "name": "hud_bg",
+      "anchor": "L",
+      "size": { "w": 360, "h": 240 },
+      "rules": [
+        { "axis": "x", "type": "container" },
+        { "axis": "y", "type": "container" }
+      ]
+    },
+    {
+      "name": "portrait",
+      "anchor": "L",
+      "size": { "w": 96, "h": 96 },
+      "rules": [
+        { "axis": "x", "type": "container" },
+        { "axis": "y", "type": "container" }
+      ]
+    },
+    {
+      "name": "hp_bar",
+      "anchor": "L",
+      "size": { "w": 220, "h": 24 },
+      "rules": [
+        { "axis": "x", "type": "relative", "ref": "portrait", "rel": "after", "gap": 16 },
+        { "axis": "y", "type": "container" }
+      ]
+    },
+    {
+      "name": "minimap",
+      "anchor": "R",
+      "size": { "w": 200, "h": 200 },
+      "rules": [
+        { "axis": "x", "type": "container" },
+        { "axis": "y", "type": "container" }
+      ]
+    },
+    {
+      "name": "score",
+      "anchor": "R",
+      "size": { "w": 160, "h": 40 },
+      "rules": [
+        { "axis": "x", "type": "container" },
+        { "axis": "y", "type": "container" }
+      ]
+    },
+    {
+      "name": "ammo",
+      "anchor": "R",
+      "size": { "w": 120, "h": 48 },
+      "rules": [
+        { "axis": "x", "type": "container" },
+        { "axis": "y", "type": "relative", "ref": "score", "rel": "below", "gap": 12 }
+      ]
+    },
+    {
+      "name": "compass",
+      "anchor": "C",
+      "size": { "w": 320, "h": 40 },
+      "rules": [
+        { "axis": "x", "type": "container" },
+        { "axis": "y", "type": "container" }
+      ]
+    },
+    {
+      "name": "skill_1",
+      "anchor": "C",
+      "size": { "w": 72, "h": 72 },
+      "rules": [
+        { "axis": "x", "type": "relative", "ref": "compass", "rel": "after", "gap": 24 },
+        { "axis": "y", "type": "container" }
+      ]
+    },
+    {
+      "name": "skill_2",
+      "anchor": "C",
+      "size": { "w": 72, "h": 72 },
+      "rules": [
+        { "axis": "x", "type": "container" },
+        { "axis": "y", "type": "ineq", "expr": "y + h <= H - gy" }
+      ]
+    }
+  ]
+}

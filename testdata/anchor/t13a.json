@@ -1,0 +1,124 @@
+{
+  "id": "T13-A",
+  "label": "十三元素稀疏",
+  "container": { "W": 1920, "H": 1080, "gx": 24, "gy": 24 },
+  "elements": [
+    {
+      "name": "hud_bg",
+      "anchor": "L",
+      "size": { "w": 380, "h": 260 },
+      "rules": [
+        { "axis": "x", "type": "container" },
+        { "axis": "y", "type": "container" }
+      ]
+    },
+    {
+      "name": "portrait",
+      "anchor": "L",
+      "size": { "w": 96, "h": 96 },
+      "rules": [
+        { "axis": "x", "type": "container" },
+        { "axis": "y", "type": "container" }
+      ]
+    },
+    {
+      "name": "hp_bar",
+      "anchor": "L",
+      "size": { "w": 220, "h": 24 },
+      "rules": [
+        { "axis": "x", "type": "relative", "ref": "portrait", "rel": "after", "gap": 16 },
+        { "axis": "y", "type": "container" }
+      ]
+    },
+    {
+      "name": "hp_text",
+      "anchor": "L",
+      "size": { "w": 80, "h": 20 },
+      "rules": [
+        { "axis": "x", "type": "container" },
+        { "axis": "y", "type": "relative", "ref": "hp_bar", "rel": "below", "gap": 6 }
+      ]
+    },
+    {
+      "name": "minimap",
+      "anchor": "R",
+      "size": { "w": 200, "h": 200 },
+      "rules": [
+        { "axis": "x", "type": "container" },
+        { "axis": "y", "type": "container" }
+      ]
+    },
+    {
+      "name": "score",
+      "anchor": "R",
+      "size": { "w": 160, "h": 40 },
+      "rules": [
+        { "axis": "x", "type": "container" },
+        { "axis": "y", "type": "container" }
+      ]
+    },
+    {
+      "name": "ammo",
+      "anchor": "R",
+      "size": { "w": 120, "h": 48 },
+      "rules": [
+        { "axis": "x", "type": "container" },
+        { "axis": "y", "type": "relative", "ref": "score", "rel": "below", "gap": 12 }
+      ]
+    },
+    {
+      "name": "reload",
+      "anchor": "R",
+      "size": { "w": 88, "h": 28 },
+      "rules": [
+        { "axis": "x", "type": "relative", "ref": "ammo", "rel": "before", "gap": 10 },
+        { "axis": "y", "type": "container" }
+      ]
+    },
+    {
+      "name": "compass",
+      "anchor": "C",
+      "size": { "w": 320, "h": 40 },
+      "rules": [
+        { "axis": "x", "type": "container" },
+        { "axis": "y", "type": "container" }
+      ]
+    },
+    {
+      "name": "ping",
+      "anchor": "C",
+      "size": { "w": 64, "h": 24 },
+      "rules": [
+        { "axis": "x", "type": "relative", "ref": "compass", "rel": "after", "gap": 20 },
+        { "axis": "y", "type": "container" }
+      ]
+    },
+    {
+      "name": "crosshair",
+      "anchor": "C",
+      "size": { "w": 32, "h": 32 },
+      "rules": [
+        { "axis": "x", "type": "container" },
+        { "axis": "y", "type": "container" }
+      ]
+    },
+    {
+      "name": "skill_1",
+      "anchor": "C",
+      "size": { "w": 72, "h": 72 },
+      "rules": [
+        { "axis": "x", "type": "container" },
+        { "axis": "y", "type": "ineq", "expr": "y + h <= H - gy" }
+      ]
+    },
+    {
+      "name": "skill_2",
+      "anchor": "C",
+      "size": { "w": 72, "h": 72 },
+      "rules": [
+        { "axis": "x", "type": "container" },
+        { "axis": "y", "type": "container" }
+      ]
+    }
+  ]
+}
