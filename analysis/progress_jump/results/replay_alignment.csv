@@ -1,0 +1,9 @@
+group,anim,d_lo,d_hi,window_frames,tap_frames,policy,swallowed_tap,swallowed_held,duplicated_tap,duplicated_held,delivered_tap,needs_replay
+A,提示_进入,0.30,0.45,27,8,gated,8,27,0,0,0,True
+A,提示_进入,0.30,0.45,27,8,pass,0,0,8,27,2,True
+A,提示_进入,0.30,0.45,27,8,aligned,0,0,0,0,1,True
+B,提示_退出,0.30,0.30,0,8,none,0,0,0,0,0,False
+C,高光_呼吸,0.80,1.00,60,8,gated,8,60,0,0,0,True
+C,高光_呼吸,0.80,1.00,60,8,pass,0,0,8,60,2,True
+C,高光_呼吸,0.80,1.00,60,8,aligned,0,0,0,0,1,True
+D,数值_刷新,0.25,0.25,0,8,none,0,0,0,0,0,False

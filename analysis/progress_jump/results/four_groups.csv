@@ -1,0 +1,5 @@
+group,anim,kind,d_lo,d_hi,d_diff,n_events,n_jump,n_clamped,max_abs_delta_p,max_abs_delta_n,max_measure_dev,duration_changes
+A,提示_进入,distance,0.30,0.45,0.15,8,6,0,0.300000,7.200,0.022222,True
+B,提示_退出,time,0.30,0.30,0.00,8,0,0,0.000000,0.000,0.000000,False
+C,高光_呼吸,distance,0.80,1.00,0.20,8,6,0,0.160000,9.600,0.008333,True
+D,数值_刷新,time,0.25,0.25,0.00,8,0,0,0.000000,0.000,0.000000,False
