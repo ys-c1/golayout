@@ -1,0 +1,636 @@
+{
+  "cases": [
+    {
+      "scale": "5/4",
+      "scale_float": "1.2500",
+      "n": 12,
+      "rows": [
+        {
+          "k": 1,
+          "ideal": "5/4",
+          "ideal_float": "1.2500",
+          "floor_pos": 1,
+          "round_pos": 1,
+          "per_element": 0,
+          "cumulative": 0
+        },
+        {
+          "k": 2,
+          "ideal": "5/2",
+          "ideal_float": "2.5000",
+          "floor_pos": 2,
+          "round_pos": 3,
+          "per_element": 1,
+          "cumulative": 1
+        },
+        {
+          "k": 3,
+          "ideal": "15/4",
+          "ideal_float": "3.7500",
+          "floor_pos": 3,
+          "round_pos": 4,
+          "per_element": 1,
+          "cumulative": 2
+        },
+        {
+          "k": 4,
+          "ideal": "5",
+          "ideal_float": "5.0000",
+          "floor_pos": 5,
+          "round_pos": 5,
+          "per_element": 0,
+          "cumulative": 2
+        },
+        {
+          "k": 5,
+          "ideal": "25/4",
+          "ideal_float": "6.2500",
+          "floor_pos": 6,
+          "round_pos": 6,
+          "per_element": 0,
+          "cumulative": 2
+        },
+        {
+          "k": 6,
+          "ideal": "15/2",
+          "ideal_float": "7.5000",
+          "floor_pos": 7,
+          "round_pos": 8,
+          "per_element": 1,
+          "cumulative": 3
+        },
+        {
+          "k": 7,
+          "ideal": "35/4",
+          "ideal_float": "8.7500",
+          "floor_pos": 8,
+          "round_pos": 9,
+          "per_element": 1,
+          "cumulative": 4
+        },
+        {
+          "k": 8,
+          "ideal": "10",
+          "ideal_float": "10.0000",
+          "floor_pos": 10,
+          "round_pos": 10,
+          "per_element": 0,
+          "cumulative": 4
+        },
+        {
+          "k": 9,
+          "ideal": "45/4",
+          "ideal_float": "11.2500",
+          "floor_pos": 11,
+          "round_pos": 11,
+          "per_element": 0,
+          "cumulative": 4
+        },
+        {
+          "k": 10,
+          "ideal": "25/2",
+          "ideal_float": "12.5000",
+          "floor_pos": 12,
+          "round_pos": 13,
+          "per_element": 1,
+          "cumulative": 5
+        },
+        {
+          "k": 11,
+          "ideal": "55/4",
+          "ideal_float": "13.7500",
+          "floor_pos": 13,
+          "round_pos": 14,
+          "per_element": 1,
+          "cumulative": 6
+        },
+        {
+          "k": 12,
+          "ideal": "15",
+          "ideal_float": "15.0000",
+          "floor_pos": 15,
+          "round_pos": 15,
+          "per_element": 0,
+          "cumulative": 6
+        }
+      ],
+      "end_drift": 6
+    },
+    {
+      "scale": "5/4",
+      "scale_float": "1.2500",
+      "n": 20,
+      "rows": [
+        {
+          "k": 1,
+          "ideal": "5/4",
+          "ideal_float": "1.2500",
+          "floor_pos": 1,
+          "round_pos": 1,
+          "per_element": 0,
+          "cumulative": 0
+        },
+        {
+          "k": 2,
+          "ideal": "5/2",
+          "ideal_float": "2.5000",
+          "floor_pos": 2,
+          "round_pos": 3,
+          "per_element": 1,
+          "cumulative": 1
+        },
+        {
+          "k": 3,
+          "ideal": "15/4",
+          "ideal_float": "3.7500",
+          "floor_pos": 3,
+          "round_pos": 4,
+          "per_element": 1,
+          "cumulative": 2
+        },
+        {
+          "k": 4,
+          "ideal": "5",
+          "ideal_float": "5.0000",
+          "floor_pos": 5,
+          "round_pos": 5,
+          "per_element": 0,
+          "cumulative": 2
+        },
+        {
+          "k": 5,
+          "ideal": "25/4",
+          "ideal_float": "6.2500",
+          "floor_pos": 6,
+          "round_pos": 6,
+          "per_element": 0,
+          "cumulative": 2
+        },
+        {
+          "k": 6,
+          "ideal": "15/2",
+          "ideal_float": "7.5000",
+          "floor_pos": 7,
+          "round_pos": 8,
+          "per_element": 1,
+          "cumulative": 3
+        },
+        {
+          "k": 7,
+          "ideal": "35/4",
+          "ideal_float": "8.7500",
+          "floor_pos": 8,
+          "round_pos": 9,
+          "per_element": 1,
+          "cumulative": 4
+        },
+        {
+          "k": 8,
+          "ideal": "10",
+          "ideal_float": "10.0000",
+          "floor_pos": 10,
+          "round_pos": 10,
+          "per_element": 0,
+          "cumulative": 4
+        },
+        {
+          "k": 9,
+          "ideal": "45/4",
+          "ideal_float": "11.2500",
+          "floor_pos": 11,
+          "round_pos": 11,
+          "per_element": 0,
+          "cumulative": 4
+        },
+        {
+          "k": 10,
+          "ideal": "25/2",
+          "ideal_float": "12.5000",
+          "floor_pos": 12,
+          "round_pos": 13,
+          "per_element": 1,
+          "cumulative": 5
+        },
+        {
+          "k": 11,
+          "ideal": "55/4",
+          "ideal_float": "13.7500",
+          "floor_pos": 13,
+          "round_pos": 14,
+          "per_element": 1,
+          "cumulative": 6
+        },
+        {
+          "k": 12,
+          "ideal": "15",
+          "ideal_float": "15.0000",
+          "floor_pos": 15,
+          "round_pos": 15,
+          "per_element": 0,
+          "cumulative": 6
+        },
+        {
+          "k": 13,
+          "ideal": "65/4",
+          "ideal_float": "16.2500",
+          "floor_pos": 16,
+          "round_pos": 16,
+          "per_element": 0,
+          "cumulative": 6
+        },
+        {
+          "k": 14,
+          "ideal": "35/2",
+          "ideal_float": "17.5000",
+          "floor_pos": 17,
+          "round_pos": 18,
+          "per_element": 1,
+          "cumulative": 7
+        },
+        {
+          "k": 15,
+          "ideal": "75/4",
+          "ideal_float": "18.7500",
+          "floor_pos": 18,
+          "round_pos": 19,
+          "per_element": 1,
+          "cumulative": 8
+        },
+        {
+          "k": 16,
+          "ideal": "20",
+          "ideal_float": "20.0000",
+          "floor_pos": 20,
+          "round_pos": 20,
+          "per_element": 0,
+          "cumulative": 8
+        },
+        {
+          "k": 17,
+          "ideal": "85/4",
+          "ideal_float": "21.2500",
+          "floor_pos": 21,
+          "round_pos": 21,
+          "per_element": 0,
+          "cumulative": 8
+        },
+        {
+          "k": 18,
+          "ideal": "45/2",
+          "ideal_float": "22.5000",
+          "floor_pos": 22,
+          "round_pos": 23,
+          "per_element": 1,
+          "cumulative": 9
+        },
+        {
+          "k": 19,
+          "ideal": "95/4",
+          "ideal_float": "23.7500",
+          "floor_pos": 23,
+          "round_pos": 24,
+          "per_element": 1,
+          "cumulative": 10
+        },
+        {
+          "k": 20,
+          "ideal": "25",
+          "ideal_float": "25.0000",
+          "floor_pos": 25,
+          "round_pos": 25,
+          "per_element": 0,
+          "cumulative": 10
+        }
+      ],
+      "end_drift": 10
+    },
+    {
+      "scale": "3/2",
+      "scale_float": "1.5000",
+      "n": 12,
+      "rows": [
+        {
+          "k": 1,
+          "ideal": "3/2",
+          "ideal_float": "1.5000",
+          "floor_pos": 1,
+          "round_pos": 2,
+          "per_element": 1,
+          "cumulative": 1
+        },
+        {
+          "k": 2,
+          "ideal": "3",
+          "ideal_float": "3.0000",
+          "floor_pos": 3,
+          "round_pos": 3,
+          "per_element": 0,
+          "cumulative": 1
+        },
+        {
+          "k": 3,
+          "ideal": "9/2",
+          "ideal_float": "4.5000",
+          "floor_pos": 4,
+          "round_pos": 5,
+          "per_element": 1,
+          "cumulative": 2
+        },
+        {
+          "k": 4,
+          "ideal": "6",
+          "ideal_float": "6.0000",
+          "floor_pos": 6,
+          "round_pos": 6,
+          "per_element": 0,
+          "cumulative": 2
+        },
+        {
+          "k": 5,
+          "ideal": "15/2",
+          "ideal_float": "7.5000",
+          "floor_pos": 7,
+          "round_pos": 8,
+          "per_element": 1,
+          "cumulative": 3
+        },
+        {
+          "k": 6,
+          "ideal": "9",
+          "ideal_float": "9.0000",
+          "floor_pos": 9,
+          "round_pos": 9,
+          "per_element": 0,
+          "cumulative": 3
+        },
+        {
+          "k": 7,
+          "ideal": "21/2",
+          "ideal_float": "10.5000",
+          "floor_pos": 10,
+          "round_pos": 11,
+          "per_element": 1,
+          "cumulative": 4
+        },
+        {
+          "k": 8,
+          "ideal": "12",
+          "ideal_float": "12.0000",
+          "floor_pos": 12,
+          "round_pos": 12,
+          "per_element": 0,
+          "cumulative": 4
+        },
+        {
+          "k": 9,
+          "ideal": "27/2",
+          "ideal_float": "13.5000",
+          "floor_pos": 13,
+          "round_pos": 14,
+          "per_element": 1,
+          "cumulative": 5
+        },
+        {
+          "k": 10,
+          "ideal": "15",
+          "ideal_float": "15.0000",
+          "floor_pos": 15,
+          "round_pos": 15,
+          "per_element": 0,
+          "cumulative": 5
+        },
+        {
+          "k": 11,
+          "ideal": "33/2",
+          "ideal_float": "16.5000",
+          "floor_pos": 16,
+          "round_pos": 17,
+          "per_element": 1,
+          "cumulative": 6
+        },
+        {
+          "k": 12,
+          "ideal": "18",
+          "ideal_float": "18.0000",
+          "floor_pos": 18,
+          "round_pos": 18,
+          "per_element": 0,
+          "cumulative": 6
+        }
+      ],
+      "end_drift": 6
+    },
+    {
+      "scale": "3/2",
+      "scale_float": "1.5000",
+      "n": 20,
+      "rows": [
+        {
+          "k": 1,
+          "ideal": "3/2",
+          "ideal_float": "1.5000",
+          "floor_pos": 1,
+          "round_pos": 2,
+          "per_element": 1,
+          "cumulative": 1
+        },
+        {
+          "k": 2,
+          "ideal": "3",
+          "ideal_float": "3.0000",
+          "floor_pos": 3,
+          "round_pos": 3,
+          "per_element": 0,
+          "cumulative": 1
+        },
+        {
+          "k": 3,
+          "ideal": "9/2",
+          "ideal_float": "4.5000",
+          "floor_pos": 4,
+          "round_pos": 5,
+          "per_element": 1,
+          "cumulative": 2
+        },
+        {
+          "k": 4,
+          "ideal": "6",
+          "ideal_float": "6.0000",
+          "floor_pos": 6,
+          "round_pos": 6,
+          "per_element": 0,
+          "cumulative": 2
+        },
+        {
+          "k": 5,
+          "ideal": "15/2",
+          "ideal_float": "7.5000",
+          "floor_pos": 7,
+          "round_pos": 8,
+          "per_element": 1,
+          "cumulative": 3
+        },
+        {
+          "k": 6,
+          "ideal": "9",
+          "ideal_float": "9.0000",
+          "floor_pos": 9,
+          "round_pos": 9,
+          "per_element": 0,
+          "cumulative": 3
+        },
+        {
+          "k": 7,
+          "ideal": "21/2",
+          "ideal_float": "10.5000",
+          "floor_pos": 10,
+          "round_pos": 11,
+          "per_element": 1,
+          "cumulative": 4
+        },
+        {
+          "k": 8,
+          "ideal": "12",
+          "ideal_float": "12.0000",
+          "floor_pos": 12,
+          "round_pos": 12,
+          "per_element": 0,
+          "cumulative": 4
+        },
+        {
+          "k": 9,
+          "ideal": "27/2",
+          "ideal_float": "13.5000",
+          "floor_pos": 13,
+          "round_pos": 14,
+          "per_element": 1,
+          "cumulative": 5
+        },
+        {
+          "k": 10,
+          "ideal": "15",
+          "ideal_float": "15.0000",
+          "floor_pos": 15,
+          "round_pos": 15,
+          "per_element": 0,
+          "cumulative": 5
+        },
+        {
+          "k": 11,
+          "ideal": "33/2",
+          "ideal_float": "16.5000",
+          "floor_pos": 16,
+          "round_pos": 17,
+          "per_element": 1,
+          "cumulative": 6
+        },
+        {
+          "k": 12,
+          "ideal": "18",
+          "ideal_float": "18.0000",
+          "floor_pos": 18,
+          "round_pos": 18,
+          "per_element": 0,
+          "cumulative": 6
+        },
+        {
+          "k": 13,
+          "ideal": "39/2",
+          "ideal_float": "19.5000",
+          "floor_pos": 19,
+          "round_pos": 20,
+          "per_element": 1,
+          "cumulative": 7
+        },
+        {
+          "k": 14,
+          "ideal": "21",
+          "ideal_float": "21.0000",
+          "floor_pos": 21,
+          "round_pos": 21,
+          "per_element": 0,
+          "cumulative": 7
+        },
+        {
+          "k": 15,
+          "ideal": "45/2",
+          "ideal_float": "22.5000",
+          "floor_pos": 22,
+          "round_pos": 23,
+          "per_element": 1,
+          "cumulative": 8
+        },
+        {
+          "k": 16,
+          "ideal": "24",
+          "ideal_float": "24.0000",
+          "floor_pos": 24,
+          "round_pos": 24,
+          "per_element": 0,
+          "cumulative": 8
+        },
+        {
+          "k": 17,
+          "ideal": "51/2",
+          "ideal_float": "25.5000",
+          "floor_pos": 25,
+          "round_pos": 26,
+          "per_element": 1,
+          "cumulative": 9
+        },
+        {
+          "k": 18,
+          "ideal": "27",
+          "ideal_float": "27.0000",
+          "floor_pos": 27,
+          "round_pos": 27,
+          "per_element": 0,
+          "cumulative": 9
+        },
+        {
+          "k": 19,
+          "ideal": "57/2",
+          "ideal_float": "28.5000",
+          "floor_pos": 28,
+          "round_pos": 29,
+          "per_element": 1,
+          "cumulative": 10
+        },
+        {
+          "k": 20,
+          "ideal": "30",
+          "ideal_float": "30.0000",
+          "floor_pos": 30,
+          "round_pos": 30,
+          "per_element": 0,
+          "cumulative": 10
+        }
+      ],
+      "end_drift": 10
+    }
+  ],
+  "zero_sets": [
+    {
+      "n": 12,
+      "intervals": [
+        {
+          "lo": "1.0000",
+          "hi": "1.0417",
+          "note": "左闭右开：右端点处 k=n 的小数部分恰为 1/2，必漂移"
+        }
+      ],
+      "formula": "s\u003e=1 时对每个正整数 m：[m, m+1/(2n))；无限链（n→∞）退化为只有整数缩放比零漂移"
+    },
+    {
+      "n": 20,
+      "intervals": [
+        {
+          "lo": "1.0000",
+          "hi": "1.0250",
+          "note": "左闭右开：右端点处 k=n 的小数部分恰为 1/2，必漂移"
+        }
+      ],
+      "formula": "s\u003e=1 时对每个正整数 m：[m, m+1/(2n))；无限链（n→∞）退化为只有整数缩放比零漂移"
+    }
+  ]
+}
