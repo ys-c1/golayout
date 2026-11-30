@@ -1,0 +1,226 @@
+{
+  "params": {
+    "S0": 8.0,
+    "cap": 3,
+    "noise": 0.08,
+    "late_penalty": 2.0,
+    "seed": 20261201
+  },
+  "groups": {
+    "G1": {
+      "skills": [
+        {
+          "id": "G1-S1",
+          "detail": 1,
+          "lower_design": 0.25,
+          "lower_meas": 0.235673,
+          "switch_point": 0.25
+        },
+        {
+          "id": "G1-S2",
+          "detail": 2,
+          "lower_design": 0.375,
+          "lower_meas": 0.403032,
+          "switch_point": 0.375
+        },
+        {
+          "id": "G1-S3",
+          "detail": 3,
+          "lower_design": 0.5,
+          "lower_meas": 0.471911,
+          "switch_point": 0.5
+        }
+      ],
+      "E(K)": {
+        "1": 0.375,
+        "2": 0.125,
+        "3": 0.0
+      },
+      "N(K)": {
+        "1": 1,
+        "2": 2,
+        "3": 3
+      },
+      "K_star": 3,
+      "switch_points_scale": [
+        0.25,
+        0.375,
+        0.5
+      ],
+      "switch_points_px": [
+        2.0,
+        3.0,
+        4.0
+      ],
+      "dp_equals_bruteforce": true,
+      "E_meas_star": 0.09848,
+      "E1_meas_baseline": 0.389384,
+      "residual_ratio": 0.252912,
+      "pred_vs_meas_check": 0.262613,
+      "check_basis": "E(1)（设计零误差，改以单档基线为分母）",
+      "flag_over_10pct": true
+    },
+    "G2": {
+      "skills": [
+        {
+          "id": "G2-S1",
+          "detail": 1,
+          "lower_design": 0.25,
+          "lower_meas": 0.237726,
+          "switch_point": 0.25
+        },
+        {
+          "id": "G2-S2",
+          "detail": 1,
+          "lower_design": 0.25,
+          "lower_meas": 0.269739,
+          "switch_point": 0.25
+        },
+        {
+          "id": "G2-S3",
+          "detail": 2,
+          "lower_design": 0.375,
+          "lower_meas": 0.349055,
+          "switch_point": 0.375
+        }
+      ],
+      "E(K)": {
+        "1": 0.25,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "N(K)": {
+        "1": 1,
+        "2": 2,
+        "3": 3
+      },
+      "K_star": 2,
+      "switch_points_scale": [
+        0.25,
+        0.375
+      ],
+      "switch_points_px": [
+        2.0,
+        3.0
+      ],
+      "dp_equals_bruteforce": true,
+      "E_meas_star": 0.077695,
+      "E1_meas_baseline": 0.26848,
+      "residual_ratio": 0.28939,
+      "pred_vs_meas_check": 0.310781,
+      "check_basis": "E(1)（设计零误差，改以单档基线为分母）",
+      "flag_over_10pct": true
+    },
+    "G3": {
+      "skills": [
+        {
+          "id": "G3-S1",
+          "detail": 1,
+          "lower_design": 0.25,
+          "lower_meas": 0.267152,
+          "switch_point": 0.25
+        },
+        {
+          "id": "G3-S2",
+          "detail": 1,
+          "lower_design": 0.25,
+          "lower_meas": 0.239183,
+          "switch_point": 0.25
+        },
+        {
+          "id": "G3-S3",
+          "detail": 1,
+          "lower_design": 0.25,
+          "lower_meas": 0.242891,
+          "switch_point": 0.25
+        }
+      ],
+      "E(K)": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "N(K)": {
+        "1": 1,
+        "2": 2,
+        "3": 3
+      },
+      "K_star": 1,
+      "switch_points_scale": [
+        0.25
+      ],
+      "switch_points_px": [
+        2.0
+      ],
+      "dp_equals_bruteforce": true,
+      "E_meas_star": 0.05223,
+      "E1_meas_baseline": 0.05223,
+      "residual_ratio": 1.0,
+      "pred_vs_meas_check": 0.05223,
+      "check_basis": "绝对偏差（单档设计误差亦为 0，相对偏差不可定义）",
+      "flag_over_10pct": true
+    },
+    "G4": {
+      "skills": [
+        {
+          "id": "G4-S1",
+          "detail": 3,
+          "lower_design": 0.5,
+          "lower_meas": 0.530929,
+          "switch_point": 0.5
+        },
+        {
+          "id": "G4-S2",
+          "detail": 3,
+          "lower_design": 0.5,
+          "lower_meas": 0.526213,
+          "switch_point": 0.5
+        },
+        {
+          "id": "G4-S3",
+          "detail": 2,
+          "lower_design": 0.375,
+          "lower_meas": 0.395493,
+          "switch_point": 0.375
+        }
+      ],
+      "E(K)": {
+        "1": 0.125,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "N(K)": {
+        "1": 1,
+        "2": 2,
+        "3": 3
+      },
+      "K_star": 2,
+      "switch_points_scale": [
+        0.375,
+        0.5
+      ],
+      "switch_points_px": [
+        3.0,
+        4.0
+      ],
+      "dp_equals_bruteforce": true,
+      "E_meas_star": 0.155271,
+      "E1_meas_baseline": 0.218792,
+      "residual_ratio": 0.709674,
+      "pred_vs_meas_check": 1.242169,
+      "check_basis": "E(1)（设计零误差，改以单档基线为分母）",
+      "flag_over_10pct": true
+    }
+  },
+  "flagged": [
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+  ],
+  "aggregate": {
+    "pred_error_sum": 0.0,
+    "meas_error_sum": 0.383677,
+    "copies_sum": 8.0
+  }
+}
