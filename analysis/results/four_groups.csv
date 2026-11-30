@@ -1,0 +1,5 @@
+group,g,r,r_over_g,overlap_width,center_to_boundary,n,sim_fail,video_fail,deviation,avg_excess_switches
+A 窄格,32,30.0,0.938,28.0,2.0,30,11,18,7,1.13
+B 标准格,40,30.0,0.75,20.0,10.0,30,3,9,6,0.93
+C 宽格,48,30.0,0.625,12.0,18.0,30,0,3,3,0.27
+D 大格,56,30.0,0.536,4.0,26.0,30,0,1,1,0.07
