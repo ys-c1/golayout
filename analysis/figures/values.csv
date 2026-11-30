@@ -1,0 +1,5 @@
+device,key_fields,missing_fields,terrain_refreshed,marker_stuck,predicted_px,measured_px,deviation_px,offset_cells,stuck_marker,last_marker_update_frame,fixed_offset_px,fixed_marker_stuck
+Pixel 7,7,,True,False,0,0,0,0,0,60,0,False
+Galaxy S21,4,marker_x|marker_y|marker_rev,True,True,94,95,1,4.75,2,13,0,False
+iPhone 13,3,region_rev|marker_x|marker_y|marker_rev,True,True,120,122.5,2.5,4.083,6,0,0,False
+Xiaomi 12,4,region_rev|marker_id|marker_rev,True,False,0,0,0,0,0,60,0,False
