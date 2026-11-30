@@ -1,0 +1,5 @@
+edge_a,nx,ny,capacity_c,nominal,delta_slots,alpha_W_over_a_rem,beta_H_over_a_rem,margin_right_px,margin_bottom_px,pages,empty_last,cuts_formula,cuts_sim,half_icons,non_half_icons,agree
+56,6,12,72,82.653061,10.653061,0.428571,0.857143,24,48,3,66,6,6,0,6,True
+60,6,12,72,72.000000,0.000000,0.000000,0.000000,0,0,3,66,0,0,0,0,True
+64,5,11,55,63.281250,8.281250,0.625000,0.250000,40,16,3,15,10,10,5,5,True
+72,5,10,50,50.000000,0.000000,0.000000,0.000000,0,0,3,0,0,0,0,0,True
