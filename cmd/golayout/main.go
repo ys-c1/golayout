@@ -8,8 +8,18 @@ import (
 )
 
 func main() {
-	if len(os.Args) < 2 || os.Args[1] != "solve" {
-		fmt.Fprintln(os.Stderr, "usage: golayout solve")
+	if len(os.Args) < 2 {
+		fmt.Fprintln(os.Stderr, "usage: golayout solve|bind")
+		os.Exit(2)
+	}
+	switch os.Args[1] {
+	case "bind":
+		runBind()
+		return
+	case "solve":
+		// 走下面的原求解流程。
+	default:
+		fmt.Fprintln(os.Stderr, "usage: golayout solve|bind")
 		os.Exit(2)
 	}
 	l := api.NewLayout(2)
