@@ -8,10 +8,25 @@ import (
 )
 
 func main() {
-	if len(os.Args) < 2 || os.Args[1] != "solve" {
-		fmt.Fprintln(os.Stderr, "usage: golayout solve")
-		os.Exit(2)
+	if len(os.Args) < 2 {
+		usage()
 	}
+	switch os.Args[1] {
+	case "solve":
+		runSolve()
+	case "hud":
+		runHUD()
+	default:
+		usage()
+	}
+}
+
+func usage() {
+	fmt.Fprintln(os.Stderr, "usage: golayout <solve|hud>")
+	os.Exit(2)
+}
+
+func runSolve() {
 	l := api.NewLayout(2)
 	// 变量 0..3 是 A 的 x,y,w,h，4..7 是 B 的。
 	cs := []api.Constraint{
